@@ -11,7 +11,7 @@ Hazbour.CatalogEntries = {
 
     powerdistributor = 
     [[
-        <CatalogItem identifier="powerdistributor" cost="300" maxpermodule="20">
+        <CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxpermodule="20">
           <RequiredResearch identifier="powergrid" />
           <ResourceCost item="iron" amount="2"/>
           <ResourceCost item="electricalwire" amount="1"/>
@@ -20,7 +20,7 @@ Hazbour.CatalogEntries = {
 
     shuttlenavterminal = 
     [[
-        <CatalogItem identifier="shuttlenavterminal" cost="500" maxperoutpost="2">
+        <CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="500" maxperoutpost="2">
           <RequiredResearch identifier="militia" />
           <ResourceCost item="fpgacircuit" amount="1"/>
           <ResourceCost item="iron" amount="2"/>
