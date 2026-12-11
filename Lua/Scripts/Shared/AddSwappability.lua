@@ -49,7 +49,10 @@ function Hazbour.AddSwappableItems()
             -- append any extra tags 
             local extraTags = Hazbour.ExtraTags[ItemIdentifier]
             if extraTags then
-                Hazbour.AddTagsToPrefab, itemPrefab, extraTags)
+                local ok, err = pcall(Hazbour.AddTagsToPrefab, itemPrefab, extraTags)
+                if not ok then
+                    print("[Hazbour] Tag step failed for " .. ItemIdentifier .. ": " .. tostring(err))
+                end
             end
 
             -- We replace the entry!
