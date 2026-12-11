@@ -1,5 +1,5 @@
 <HazbourPatches>
-<!--
+	<!--
   Examples of the elements the lua can handle rn, it's all case-sensitive
   Blocks run in the order Remove, Add, Patch for each item
 
@@ -69,19 +69,19 @@
   </someitem>
 -->
 
-  <!-- Device Foundation -->
-  <devicehardpoint>
-    <Add>
-      <CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="1000" maxperoutpost="10" attachestofloor="true">
-        <ResourceCost item="steel" amount="2"/>
-        <ResourceCost item="rubber" amount="1"/>
-      </CatalogItem>
+	<!-- Device Foundation -->
+	<devicehardpoint>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="1000" maxperoutpost="10" attachestofloor="true">
+				<ResourceCost item="steel" amount="2"/>
+				<ResourceCost item="rubber" amount="1"/>
+			</CatalogItem>
 
-      <OnCreate AllowSwap="true" AllowDetach="true"/>
-    </Add>
-  </devicehardpoint>
+			<OnCreate AllowSwap="true" AllowDetach="true"/>
+		</Add>
+	</devicehardpoint>
 
-  <!-- Supply Cabinet -->
+	<!-- Supply Cabinet 
   <suppliescabinet>
     <Add>
       <Tags>largeswappabledevice</Tags>
@@ -90,87 +90,87 @@
         <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="21,279,266,318"/>
       </SwappableItem>
     </Add>
-  </suppliescabinet>
+  </suppliescabinet> -->
 
-  <!-- Research Terminal -->
-  <op_researchterminal>
-    <Add>
-      <Tags>largeswappabledevice</Tags>
+	<!-- Research Terminal -->
+	<op_researchterminal>
+		<Add>
+			<Tags>largeswappabledevice</Tags>
 
-      <SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
-      </SwappableItem>
-    </Add>
-  </op_researchterminal>
+			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
+			</SwappableItem>
+		</Add>
+	</op_researchterminal>
 
-  <!-- Power Distributor -->
-  <powerdistributor>
-    <Add>
-      <CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxpermodule="20">
-        <RequiredResearch identifier="powergrid"/>
-        <ResourceCost item="iron" amount="2"/>
-        <ResourceCost item="electricalwire" amount="1"/>
-      </CatalogItem>
-    </Add>
-  </powerdistributor>
+	<!-- Power Distributor -->
+	<powerdistributor>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxpermodule="20">
+				<RequiredResearch identifier="powergrid"/>
+				<ResourceCost item="iron" amount="2"/>
+				<ResourceCost item="electricalwire" amount="1"/>
+			</CatalogItem>
+		</Add>
+	</powerdistributor>
 
-  <!-- Shuttle Navigation Terminal -->
-  <shuttlenavterminal>
-    <Add>
-      <CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2">
-        <RequiredResearch identifier="militia"/>
-        <ResourceCost item="fpgacircuit" amount="1"/>
-        <ResourceCost item="iron" amount="2"/>
-      </CatalogItem>
-    </Add>
-  </shuttlenavterminal>
+	<!-- Shuttle Navigation Terminal -->
+	<shuttlenavterminal>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2">
+				<RequiredResearch identifier="militia"/>
+				<ResourceCost item="fpgacircuit" amount="1"/>
+				<ResourceCost item="iron" amount="2"/>
+			</CatalogItem>
+		</Add>
+	</shuttlenavterminal>
 
-  <!-- Device Catalog -->
-  <devicecatalog>
-    <Patch>
-      <ItemCatalog DisallowPlacingOverAnyCatalogItemByDefault="false"
-                   RemoveIfNotInPlayerInventoryOrOutpostLevel="false"
-                   RemoveIfLevelChanged="false"
-                   DisallowAttachingOverTags=""/>
-    </Patch>
-  </devicecatalog>
+	<!-- Device Catalog -->
+	<devicecatalog>
+		<Patch>
+			<ItemCatalog DisallowPlacingOverAnyCatalogItemByDefault="false"
+						 RemoveIfNotInPlayerInventoryOrOutpostLevel="false"
+						 RemoveIfLevelChanged="false"
+						 DisallowAttachingOverTags=""/>
+		</Patch>
+	</devicecatalog>
 
-  <!-- Screwdriver -->
+	<!-- Screwdriver 
   <screwdriver>
     <Add>
       <TreatmentSuitability identifier="dislocation" suitability="50"/>
       <SkillRequirementHint identifier="mechanical" level="40"/>
       <SkillRequirementHint identifier="medical" level="60"/>
     </Add>
-  </screwdriver>
+  </screwdriver> -->
 
-  <!-- Metal Crate -->
+	<!-- Metal Crate 
   <metalcrate>
     <Add>
       <Tags>smallitem</Tags>
     </Add>
-  </metalcrate>
+  </metalcrate> -->
 
-  <!-- ID Card -->
-  <!-- Not deconstructable before -->
+	<!-- ID Card -->
+	<!-- Not deconstructable before 
   <idcard>
     <Add>
       <Deconstruct time="5"/>
     </Add>
-  </idcard>
+  </idcard>-->
 
-  <!-- Copper -->
-  <!-- Same as above but now gives extra back -->
+	<!-- Copper -->
+	<!-- Same as above but now gives extra back 
   <copper>
     <Add>
       <Deconstruct time="20">
         <Item identifier="copper" amount="2" mincondition="0.5"/>
       </Deconstruct>
     </Add>
-  </copper>
+  </copper> -->
 
-  <!-- Crowbar -->
-  <!-- Sets deconstruction time down from 10 to 1 AND removes output-->
+	<!-- Crowbar -->
+	<!-- Sets deconstruction time down from 10 to 1 AND removes output
   <crowbar>
     <Patch>
       <Deconstruct time="1"/>
@@ -181,10 +181,10 @@
         <Item identifier="iron"/>
       </Deconstruct>
     </Remove>
-  </crowbar>
+  </crowbar> -->
 
-  <!-- Steel -->
-  <!-- Removes every existing steel recipe, then adds one made from copper -->
+	<!-- Steel -->
+	<!-- Removes every existing steel recipe, then adds one made from copper 
   <steel>
     <Remove>
       <Fabricate />
@@ -196,6 +196,6 @@
         <RequiredItem identifier="copper" amount="2"/>
       </Fabricate>
     </Add>
-  </steel>
+  </steel> -->
 
 </HazbourPatches>
