@@ -1,13 +1,10 @@
 Hazbour = Hazbour or {}
 Hazbour.Path = table.pack(...)[1]
 
-dofile(Hazbour.Path.."/Lua/Scripts/Shared/AddSwappability.lua")
-dofile(Hazbour.Path.."/Lua/Scripts/Shared/AddToCatalog.lua")
-dofile(Hazbour.Path.."/Lua/Scripts/Shared/AdjustItemParameters.lua")
-dofile(Hazbour.Path.."/Lua/Scripts/Shared/PatchDeviceCatalog.lua")
+dofile(Hazbour.Path.."/Lua/Scripts/Shared/FuckMyLife.lua")
+dofile(Hazbour.Path.."/Lua/Scripts/Shared/Hooks.lua")
 
+-- Wait a bit so other functions can add their own paths
 Timer.Wait(function()
-    Hazbour.AddItemToCatalog()
-    Hazbour.AddSwappableItems()
-    Hazbour.PatchDeviceCatalog()
-end, 1)
+    Hazbour.ApplyAllPatches()
+end, 100)
