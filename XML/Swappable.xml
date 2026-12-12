@@ -1,0 +1,83 @@
+<HazbourPatches>
+	<!--
+  Examples of the elements the lua can handle rn, it's all case-sensitive
+  Blocks run in the order Remove, Add, Patch for each item
+
+  <someitem>
+
+    <Remove>
+      <Tags>smallitem, tool</Tags>
+
+      <CatalogItem catalog="devicecatalog" />
+
+      <SwappableItem />
+
+      <TreatmentSuitability identifier="dislocation" />
+
+      <SkillRequirementHint identifier="mechanical" />
+
+      <Deconstruct />
+      <Deconstruct>
+        <Item identifier="plastic" />
+      </Deconstruct>
+
+      <Fabricate />
+      <Fabricate requiredtime="10" suitablefabricators="fabricator">
+        <RequiredSkill identifier="mechanical" level="40" />
+        <RequiredItem identifier="steel" amount="2" />
+      </Fabricate>
+
+      <OnCreate />
+    </Remove>
+
+    <Add>
+      <Tags>smallitem, tool</Tags>
+
+      <CatalogItem catalog="devicecatalog" category="storage" cost="100" maxperoutpost="5">
+        <ResourceCost item="iron" amount="1" />
+      </CatalogItem>
+
+      <SwappableItem price="1000" replacementonuninstall="devicehardpoint" origin="100,100" swapidentifier="swapdevice">
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
+      </SwappableItem>
+
+      <TreatmentSuitability identifier="dislocation" suitability="50" />
+
+      <SkillRequirementHint identifier="mechanical" level="40" />
+
+      <Deconstruct time="20">
+        <Item identifier="aluminium" />
+        <Item identifier="copper" amount="2" mincondition="0.5" />
+      </Deconstruct>
+
+      <Fabricate requiredtime="10" suitablefabricators="fabricator">
+        <RequiredSkill identifier="mechanical" level="40" />
+        <RequiredItem identifier="steel" amount="2" />
+      </Fabricate>
+
+      <OnCreate AllowSwap="true" AllowDetach="true" />
+    </Add>
+
+    <Patch>
+      <CatalogItem catalog="devicecatalog" cost="500" />
+
+      <ItemCatalog RemoveIfLevelChanged="false" />
+
+      <Deconstruct time="10" />
+    </Patch>
+
+  </someitem>
+-->
+
+	<!-- Research Terminal -->
+	<op_researchterminal>
+		<Add>
+			<Tags>largeswappabledevice</Tags>
+
+			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
+			</SwappableItem>
+		</Add>
+	</op_researchterminal>
+
+</HazbourPatches>

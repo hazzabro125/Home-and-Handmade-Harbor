@@ -81,28 +81,6 @@
 		</Add>
 	</devicehardpoint>
 
-	<!-- Supply Cabinet 
-  <suppliescabinet>
-    <Add>
-      <Tags>largeswappabledevice</Tags>
-
-      <SwappableItem price="3000" replacementonuninstall="devicehardpoint" origin="168,400" swapidentifier="swapdevice">
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="21,279,266,318"/>
-      </SwappableItem>
-    </Add>
-  </suppliescabinet> -->
-
-	<!-- Research Terminal -->
-	<op_researchterminal>
-		<Add>
-			<Tags>largeswappabledevice</Tags>
-
-			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
-				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
-			</SwappableItem>
-		</Add>
-	</op_researchterminal>
-
 	<!-- Power Distributor -->
 	<powerdistributor>
 		<Add>
@@ -124,6 +102,44 @@
 			</CatalogItem>
 		</Add>
 	</shuttlenavterminal>
+	
+	<!-- Singularity Reactor Stabilizer -->
+	<singularityreactorstabilizer1>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxPerSubmarine="2" maxPerOutpost="2" attachestofloor="true">
+				<RequiredResearch identifier="powergrid"/>
+				<ResourceCost item="iron" amount="2"/>
+				<ResourceCost item="electricalwire" amount="1"/>
+			</CatalogItem>
+		</Add>
+
+		<Patch>
+			<!-- makes the stabilizer rewireable -->
+            <ConnectionPanel canbeselected="true" hudpriority="10" locked="False" allowingameediting="False">
+                <RequiredItem items="screwdriver" type="Equipped" />
+                <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
+                <input name="power_in" displayname="connection.powerin" />
+                <StatusEffect type="OnDamaged" target="This">
+                    <ParticleEmitter particle="plasmaspark" drawontop="true" particleamount="5" scalemin="0.3" scalemax="0.5" velocitymin="300" velocitymax="800" anglemin="0" anglemax="360" />
+                    <ParticleEmitter particle="damagebubbles" drawontop="true" particleamount="5" scalemin="0.5" scalemax="1" anglemin="90" anglemax="90" velocitymin="50" velocitymax="100" />
+                    <Sound file="Content/Sounds/Damage/HitMetal1.ogg" range="2000" />
+                    <Sound file="Content/Sounds/Damage/HitMetal2.ogg" range="2000" />
+                    <Sound file="Content/Sounds/Damage/HitMetal3.ogg" range="2000" />
+                </StatusEffect>
+                <StatusEffect type="OnBroken" target="This">
+                    <ParticleEmitter particle="ElectricShock" drawontop="false" distancemin="10" distancemax="25" particleamount="5" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1" />
+                    <ParticleEmitter particle="plasmaspark" drawontop="true" particleamount="50" scalemin="0.5" scalemax="1" velocitymin="600" velocitymax="1000" anglemin="0" anglemax="360" />
+                    <ParticleEmitter particle="risingbubbles" particleamount="1" anglemin="90" anglemax="90" velocitymin="50" velocitymax="100" scalemin="1" scalemax="2" startdelaymin="0.1" startdelaymax="0.3" />
+                    <sound file="Content/Items/Weapons/ElectricalDischarger.ogg" range="50000" dontmuffle="true" />
+                    <!-- small explosion when the stabilizer breaks - also ensures that a character can't continuously repair it while it's taking damage, and keep continuously triggering this effect -->
+                    <Explosion range="200.0" ballastfloradamage="1" structuredamage="5" itemdamage="0" force="15" debris="true" flames="false" underwaterbubble="false">
+                        <Affliction identifier="explosiondamage" strength="5" dividebylimbcount="true"/>
+                        <Affliction identifier="stun" strength="3" />
+                    </Explosion>
+                </StatusEffect>
+            </ConnectionPanel>
+		</Patch>
+	</singularityreactorstabilizer1>
 
 	<!-- Device Catalog -->
 	<devicecatalog>
@@ -134,68 +150,5 @@
 						 DisallowAttachingOverTags=""/>
 		</Patch>
 	</devicecatalog>
-
-	<!-- Screwdriver 
-  <screwdriver>
-    <Add>
-      <TreatmentSuitability identifier="dislocation" suitability="50"/>
-      <SkillRequirementHint identifier="mechanical" level="40"/>
-      <SkillRequirementHint identifier="medical" level="60"/>
-    </Add>
-  </screwdriver> -->
-
-	<!-- Metal Crate 
-  <metalcrate>
-    <Add>
-      <Tags>smallitem</Tags>
-    </Add>
-  </metalcrate> -->
-
-	<!-- ID Card -->
-	<!-- Not deconstructable before 
-  <idcard>
-    <Add>
-      <Deconstruct time="5"/>
-    </Add>
-  </idcard>-->
-
-	<!-- Copper -->
-	<!-- Same as above but now gives extra back 
-  <copper>
-    <Add>
-      <Deconstruct time="20">
-        <Item identifier="copper" amount="2" mincondition="0.5"/>
-      </Deconstruct>
-    </Add>
-  </copper> -->
-
-	<!-- Crowbar -->
-	<!-- Sets deconstruction time down from 10 to 1 AND removes output
-  <crowbar>
-    <Patch>
-      <Deconstruct time="1"/>
-    </Patch>
-
-    <Remove>
-      <Deconstruct>
-        <Item identifier="iron"/>
-      </Deconstruct>
-    </Remove>
-  </crowbar> -->
-
-	<!-- Steel -->
-	<!-- Removes every existing steel recipe, then adds one made from copper 
-  <steel>
-    <Remove>
-      <Fabricate />
-    </Remove>
-
-    <Add>
-      <Fabricate requiredtime="10" suitablefabricators="fabricator">
-        <RequiredSkill identifier="mechanical" level="20"/>
-        <RequiredItem identifier="copper" amount="2"/>
-      </Fabricate>
-    </Add>
-  </steel> -->
 
 </HazbourPatches>
