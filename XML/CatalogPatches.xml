@@ -140,6 +140,17 @@
             </ConnectionPanel>
 		</Patch>
 	</singularityreactorstabilizer1>
+	
+	<linktool>
+		<Patch>
+	        <LinkToolComponent DrawHudWhenEquipped="true">
+                <ValidLink First="mediumsteelcabinet,mediumwindowedsteelcabinet,steelcabinet,securesteelcabinet" Second="fabricator,deconstructor" DisplaySideBySide="true" MaxLinks="3" />
+                <ValidLink First="medcabinet,toxcabinet" Second="medicalfabricator" DisplaySideBySide="true" MaxLinks="3" />
+                <ValidLink First="navterminal,sonarmonitor" Second="statusmonitor" DisplaySideBySide="true" MaxLinks="2" />
+                <ValidLink First="singularityreactor" Second="singularityreactorstabilizer1" DisplaySideBySide="false" MaxLinks="2" />
+            </LinkToolComponent>
+		</Patch>
+	</linktool>
 
 	<!-- Device Catalog -->
 	<devicecatalog>
