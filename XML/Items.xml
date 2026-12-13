@@ -1,0 +1,18 @@
+<Items>
+  <Item identifier="hazbour_itemmover" category="Equipment" tags="smallitem,tool" scale="0.5" impactsoundtag="impact_soft">
+    <InventoryIcon texture="%ModDir%/Images/itemmover.png" sourcerect="0,0,431,492"/>
+    <Sprite texture="%ModDir%/Images/itemmover.png" sourcerect="0,0,431,492" depth="0.8"/>
+    <Body width="35" height="40" density="8"/>
+    <Holdable slots="Any,RightHand+LeftHand" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+
+    <ItemCatalog blueprintitem="blueprint"
+                 DisallowPlacingOverAnyCatalogItemByDefault="false"
+                 DisallowAttachingOverTags=""
+                 RemoveIfNotInPlayerInventoryOrOutpostLevel="false"
+                 RemoveIfLevelChanged="false"
+                 DrawHUDWhenEquipped="false"
+                 msg="ItemMsgDetach">
+      <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true"/>
+    </ItemCatalog>
+  </Item>
+</Items>

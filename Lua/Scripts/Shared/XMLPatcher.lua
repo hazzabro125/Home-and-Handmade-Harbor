@@ -132,6 +132,41 @@ function Hazbour.Handlers.CatalogItem(itemPrefab, element, action)
     end
 end
 
+-- === InheritCatalogCategories ===
+-- Add: Copy every <Category> from another item's ItemCatalog into this item's ItemCatalog, so it can handle the same catalog items
+function Hazbour.Handlers.InheritCatalogCategories(itemPrefab, element, action)
+    if action ~= "add" then return end
+
+    -- The item we're copying from
+    local sourceIdentifier = element.GetAttributeString("from", "")
+    if not ItemPrefab.Prefabs.ContainsKey(sourceIdentifier) then return end
+
+    local source = ItemPrefab.Prefabs[sourceIdentifier].ConfigElement.GetChildElement("ItemCatalog")
+    local target = itemPrefab.ConfigElement.GetChildElement("ItemCatalog")
+
+    if source == nil or target == nil then return end
+
+    -- Clear out any categories we already have so running this twice doesn't duplicate them
+    local oldCategories = {}
+
+    for Child in target.Element.Elements() do
+        if string.lower(Child.Name.LocalName) == "category" then
+            table.insert(oldCategories, Child)
+        end
+    end
+
+    for _, Category in ipairs(oldCategories) do
+        Category.Remove()
+    end
+
+    -- Copy the categories over
+    for Child in source.Element.Elements() do
+        if string.lower(Child.Name.LocalName) == "category" then
+            target.Element.Add(Hazbour.CopyElement(Child))
+        end
+    end
+end
+
 -- === SwappableItem ===
 -- Add: Make an item swappable for another via the submarine upgrading system, replaces an existing one
 -- Remove: Once more take a guess

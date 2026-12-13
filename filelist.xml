@@ -3,4 +3,7 @@
     <Dependency identifier="thebigdlc" isoptional="false" order="below" steamappids="3714450" />
     
     <UpgradeModules file="%ModDir%/XML/ExtraUpgrade.xml" />
+
+    <Item file="%ModDir%/XML/Items.xml" />
+    <Text file="%ModDir%/Localization/English.xml" />
 </contentpackage>

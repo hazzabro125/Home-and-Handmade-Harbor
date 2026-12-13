@@ -133,4 +133,13 @@
 		</Patch>
 	</devicecatalog>
 
+	<!-- Item Mover -->
+	<hazbour_itemmover>
+		<Add>
+			<Tags>devicecatalog</Tags>
+ 
+			<InheritCatalogCategories from="devicecatalog" />
+		</Add>
+	</hazbour_itemmover>
+
 </HazbourPatches>
