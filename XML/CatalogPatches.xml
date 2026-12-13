@@ -14,19 +14,6 @@
 
       <TreatmentSuitability identifier="dislocation" />
 
-      <SkillRequirementHint identifier="mechanical" />
-
-      <Deconstruct />
-      <Deconstruct>
-        <Item identifier="plastic" />
-      </Deconstruct>
-
-      <Fabricate />
-      <Fabricate requiredtime="10" suitablefabricators="fabricator">
-        <RequiredSkill identifier="mechanical" level="40" />
-        <RequiredItem identifier="steel" amount="2" />
-      </Fabricate>
-
       <OnCreate />
     </Remove>
 
@@ -41,20 +28,6 @@
         <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
       </SwappableItem>
 
-      <TreatmentSuitability identifier="dislocation" suitability="50" />
-
-      <SkillRequirementHint identifier="mechanical" level="40" />
-
-      <Deconstruct time="20">
-        <Item identifier="aluminium" />
-        <Item identifier="copper" amount="2" mincondition="0.5" />
-      </Deconstruct>
-
-      <Fabricate requiredtime="10" suitablefabricators="fabricator">
-        <RequiredSkill identifier="mechanical" level="40" />
-        <RequiredItem identifier="steel" amount="2" />
-      </Fabricate>
-
       <OnCreate AllowSwap="true" AllowDetach="true" />
     </Add>
 
@@ -62,8 +35,6 @@
       <CatalogItem catalog="devicecatalog" cost="500" />
 
       <ItemCatalog RemoveIfLevelChanged="false" />
-
-      <Deconstruct time="10" />
     </Patch>
 
   </someitem>
@@ -80,17 +51,6 @@
 			<OnCreate AllowSwap="true" AllowDetach="true"/>
 		</Add>
 	</devicehardpoint>
-	
-	<!-- Research Terminal -->
-	<op_researchterminal>
-		<Add>
-			<Tags>largeswappabledevice</Tags>
-
-			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
-				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
-			</SwappableItem>
-		</Add>
-	</op_researchterminal>
 
 	<!-- Power Distributor -->
 	<powerdistributor>
@@ -113,17 +73,6 @@
 			</CatalogItem>
 		</Add>
 	</shuttlenavterminal>
-
-	<!-- Small Pump -->
-	<smallpump>
-		<Add>
-			<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="500" maxperhull="2">
-				<RequiredResearch identifier="powergrid"/>
-				<ResourceCost item="iron" amount="2"/>
-				<ResourceCost item="fpgacircuit" amount="1"/>
-			</CatalogItem>
-		</Add>
-	</smallpump>
 	
 	<!-- Singularity Reactor Stabilizer -->
 	<singularityreactorstabilizer1>
@@ -137,13 +86,38 @@
 
 		<Patch>
 			<!-- makes the stabilizer rewireable -->
-            <ConnectionPanel locked="false" />
+            <ConnectionPanel canbeselected="true" hudpriority="10" locked="False" allowingameediting="False">
+                <RequiredItem items="screwdriver" type="Equipped" />
+                <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel"/>
+                <input name="power_in" displayname="connection.powerin" />
+                <StatusEffect type="OnDamaged" target="This">
+                    <ParticleEmitter particle="plasmaspark" drawontop="true" particleamount="5" scalemin="0.3" scalemax="0.5" velocitymin="300" velocitymax="800" anglemin="0" anglemax="360" />
+                    <ParticleEmitter particle="damagebubbles" drawontop="true" particleamount="5" scalemin="0.5" scalemax="1" anglemin="90" anglemax="90" velocitymin="50" velocitymax="100" />
+                    <Sound file="Content/Sounds/Damage/HitMetal1.ogg" range="2000" />
+                    <Sound file="Content/Sounds/Damage/HitMetal2.ogg" range="2000" />
+                    <Sound file="Content/Sounds/Damage/HitMetal3.ogg" range="2000" />
+                </StatusEffect>
+                <StatusEffect type="OnBroken" target="This">
+                    <ParticleEmitter particle="ElectricShock" drawontop="false" distancemin="10" distancemax="25" particleamount="5" anglemin="0" anglemax="360" scalemin="0.5" scalemax="1" />
+                    <ParticleEmitter particle="plasmaspark" drawontop="true" particleamount="50" scalemin="0.5" scalemax="1" velocitymin="600" velocitymax="1000" anglemin="0" anglemax="360" />
+                    <ParticleEmitter particle="risingbubbles" particleamount="1" anglemin="90" anglemax="90" velocitymin="50" velocitymax="100" scalemin="1" scalemax="2" startdelaymin="0.1" startdelaymax="0.3" />
+                    <sound file="Content/Items/Weapons/ElectricalDischarger.ogg" range="50000" dontmuffle="true" />
+                    <!-- small explosion when the stabilizer breaks - also ensures that a character can't continuously repair it while it's taking damage, and keep continuously triggering this effect -->
+                    <Explosion range="200.0" ballastfloradamage="1" structuredamage="5" itemdamage="0" force="15" debris="true" flames="false" underwaterbubble="false">
+                        <Affliction identifier="explosiondamage" strength="5" dividebylimbcount="true"/>
+                        <Affliction identifier="stun" strength="3" />
+                    </Explosion>
+                </StatusEffect>
+            </ConnectionPanel>
 		</Patch>
 	</singularityreactorstabilizer1>
 	
 	<linktool>
 		<Patch>
-	        <LinkToolComponent>
+	        <LinkToolComponent DrawHudWhenEquipped="true">
+                <ValidLink First="mediumsteelcabinet,mediumwindowedsteelcabinet,steelcabinet,securesteelcabinet" Second="fabricator,deconstructor" DisplaySideBySide="true" MaxLinks="3" />
+                <ValidLink First="medcabinet,toxcabinet" Second="medicalfabricator" DisplaySideBySide="true" MaxLinks="3" />
+                <ValidLink First="navterminal,sonarmonitor" Second="statusmonitor" DisplaySideBySide="true" MaxLinks="2" />
                 <ValidLink First="singularityreactor" Second="singularityreactorstabilizer1" DisplaySideBySide="false" MaxLinks="2" />
             </LinkToolComponent>
 		</Patch>

@@ -1,0 +1,84 @@
+<HazbourPatches>
+	<!--
+  Examples of the elements the lua can handle rn, it's all case-sensitive
+  Blocks run in the order Remove, Add, Patch for each item
+
+  <someitem>
+
+    <Remove>
+      <Tags>smallitem, tool</Tags>
+
+      <CatalogItem catalog="devicecatalog" />
+
+      <SwappableItem />
+
+      <TreatmentSuitability identifier="dislocation" />
+
+      <OnCreate />
+    </Remove>
+
+    <Add>
+      <Tags>smallitem, tool</Tags>
+
+      <CatalogItem catalog="devicecatalog" category="storage" cost="100" maxperoutpost="5">
+        <ResourceCost item="iron" amount="1" />
+      </CatalogItem>
+
+      <SwappableItem price="1000" replacementonuninstall="devicehardpoint" origin="100,100" swapidentifier="swapdevice">
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
+      </SwappableItem>
+
+      <OnCreate AllowSwap="true" AllowDetach="true" />
+    </Add>
+
+    <Patch>
+      <CatalogItem catalog="devicecatalog" cost="500" />
+
+      <ItemCatalog RemoveIfLevelChanged="false" />
+    </Patch>
+
+  </someitem>
+-->
+
+	<!-- Research Terminal -->
+	<op_researchterminal>
+		<Add>
+			<Tags>largeswappabledevice</Tags>
+
+			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
+			</SwappableItem>
+		</Add>
+	</op_researchterminal>
+
+  <!-- Singularity Reactor -->
+  <singularityreactor>
+    <Add>
+      <Tags>swappablereactor</Tags>
+
+      <SwappableItem price="12000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor">
+        <SchematicSprite texture="%ModDir:Home and Handmade Harbour%/Images/SingularityReactor.png" sourcerect="0,1,528,337"/>
+      </SwappableItem>
+    </Add>
+  </singularityreactor>
+
+  <!-- Nuclear Reactor -->
+  <reactor1>
+    <Add>
+      <Tags>swappablereactor</Tags>
+
+      <SwappableItem price="8000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor">
+        <ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />
+        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266"/>
+      </SwappableItem>
+    </Add>
+  </reactor1>
+
+  <!-- Reactor Hardpoint -->
+  <reactorhardpoint>
+    <Add>
+      <Tags>swappablereactor</Tags>
+    </Add>
+  </reactorhardpoint>
+
+</HazbourPatches>
