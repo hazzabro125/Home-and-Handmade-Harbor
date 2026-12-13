@@ -1,4 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <contentpackage name="Home and Handmade Harbour" modversion="1.0.0" corepackage="False" gameversion="1.12.7.0">
+    <Dependency identifier="thebigdlc" isoptional="false" order="below" steamappids="3714450" />
+    
     <UpgradeModules file="%ModDir%/XML/ExtraUpgrade.xml" />
 </contentpackage>
