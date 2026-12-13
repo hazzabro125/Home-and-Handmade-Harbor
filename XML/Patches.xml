@@ -113,6 +113,17 @@
 			</CatalogItem>
 		</Add>
 	</shuttlenavterminal>
+
+	<!-- Small Pump -->
+	<smallpump>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="500" maxperhull="2">
+				<RequiredResearch identifier="powergrid"/>
+				<ResourceCost item="iron" amount="2"/>
+				<ResourceCost item="fpgacircuit" amount="1"/>
+			</CatalogItem>
+		</Add>
+	</smallpump>
 	
 	<!-- Singularity Reactor Stabilizer -->
 	<singularityreactorstabilizer1>
