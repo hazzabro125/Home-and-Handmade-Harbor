@@ -57,7 +57,7 @@
       <Tags>swappablereactor</Tags>
 
       <SwappableItem price="12000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor">
-        <SchematicSprite texture="%ModDir:Home and Handmade Harbour%/Images/SingularityReactor.png" sourcerect="0,1,528,337"/>
+        <SchematicSprite texture="%ModDir:Home &amp; Handmade Harbor%/Images/SingularityReactor.png" sourcerect="0,1,528,337"/>
       </SwappableItem>
     </Add>
   </singularityreactor>
