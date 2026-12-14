@@ -180,6 +180,34 @@ function Hazbour.Handlers.SwappableItem(itemPrefab, element, action)
     end
 end
 
+-- === ConnectionPanel ===
+-- Patch: Change attributes on the item's existing ConnectionPanel component (e.g. locked="true")
+function Hazbour.Handlers.ConnectionPanel(itemPrefab, element, action)
+    if action ~= "patch" then return end
+
+    local target = itemPrefab.ConfigElement.GetChildElement("ConnectionPanel")
+    if target == nil then return end
+
+    for Attribute in element.Attributes() do
+        target.SetAttributeValue(Attribute.Name.LocalName, Attribute.Value)
+    end
+end
+
+-- === LinkToolComponent ===
+-- Patch: Add ValidLink entries to the item's existing LinkToolComponent (existing ones are kept as they are)
+function Hazbour.Handlers.LinkToolComponent(itemPrefab, element, action)
+    if action ~= "patch" then return end
+
+    local target = itemPrefab.ConfigElement.GetChildElement("LinkToolComponent")
+    if target == nil then return end
+
+    for PatchLink in element.Elements() do
+        if string.lower(PatchLink.Name.LocalName) == "validlink" then
+            target.Element.Add(Hazbour.CopyElement(PatchLink))
+        end
+    end
+end
+
 -- === Tags ===
 -- Add: Add a new tag to the item
 -- Remove: Remove a tag from the item

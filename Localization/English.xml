@@ -2,7 +2,7 @@
 <infotexts language="English" nowhitespace="false" translatedname="English">
 
   <!-- Item Mover -->
-  <entityname.hazbour_itemmover>Item Mover</entityname.hazbour_itemmover>
-  <entitydescription.hazbour_itemmover>cant deal with you items anymore</entitydescription.hazbour_itemmover>
+  <entityname.hazbour_fubar>F.U.B.A.R.</entityname.hazbour_fubar>
+  <entitydescription.hazbour_fubar>Functional Utility Bar for Assembly &amp; Relocation. Used to move installations in your submarine.</entitydescription.hazbour_fubar>
 
 </infotexts>

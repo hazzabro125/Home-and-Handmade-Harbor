@@ -1,18 +1,38 @@
 <Items>
-  <Item identifier="hazbour_itemmover" category="Equipment" tags="smallitem,tool" scale="0.5" impactsoundtag="impact_soft">
-    <InventoryIcon texture="%ModDir%/Images/itemmover.png" sourcerect="0,0,431,492"/>
-    <Sprite texture="%ModDir%/Images/itemmover.png" sourcerect="0,0,431,492" depth="0.8"/>
-    <Body width="35" height="40" density="8"/>
-    <Holdable slots="Any,RightHand+LeftHand" handle1="-10,0" msg="ItemMsgPickUpSelect"/>
+	<Item name="" identifier="hazbour_fubar" category="Equipment" Tags="smallitem,tool," cargocontaineridentifier="metalcrate" Scale="0.5" impactsoundtag="impact_metal_light">
+		<Preferredcontainer secondary="respawncontainer" amount="1" spawnprobability="1" notcampaign="true"/>
+		<PreferredContainer primary="engcab"/>
+		<PreferredContainer secondary="wreckstoragecab,abandonedstoragecab,piratestoragecab" amount="1" spawnprobability="0.1"/>
+		<PreferredContainer primary="wreckengcab,abandonedengcab,pirateengcab,outpostengcab,beaconengcab" amount="1" spawnprobability="0.2"/>
+		<PreferredContainer secondary="outpostcrewcabinet" amount="1" spawnprobability="0.2"/>
+		<PreferredContainer secondary="outpoststoragecab"/>
+		<Price baseprice="20" minavailable="10">
+			<Price storeidentifier="merchantoutpost" />
+			<Price storeidentifier="merchantcity" multiplier="0.9" minavailable="15" />	
+			<Price storeidentifier="merchantresearch" multiplier="1.25" />
+			<Price storeidentifier="merchantmilitary" multiplier="1.25" />
+			<Price storeidentifier="merchantmine" />
+		</Price>
+		<Deconstruct time="10">
+			<Item identifier="iron" />
+		</Deconstruct>
+		<Fabricate suitablefabricators="fabricator" requiredtime="20">
+			<RequiredSkill identifier="mechanical" level="30" />
+			<RequiredItem identifier="iron" amount="2" />
+		</Fabricate>
+		<InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="576,0,64,64" origin="0.5,0.5" color="255,255,0,255" />
+		<Sprite texture="Content/Items/Tools/tools.png" sourcerect="227,225,130,30" depth="0.55" origin="0.5,0.5" color="255,255,0,255" />
+		<Body width="120" height="20" density="30" />
+		<Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="45,10" handle1="-10,0" handle2="0,5" holdangle="60" msg="ItemMsgPickUpSelect"/>
 
-    <ItemCatalog blueprintitem="blueprint"
-                 DisallowPlacingOverAnyCatalogItemByDefault="false"
-                 DisallowAttachingOverTags=""
-                 RemoveIfNotInPlayerInventoryOrOutpostLevel="false"
-                 RemoveIfLevelChanged="false"
-                 DrawHUDWhenEquipped="false"
-                 msg="ItemMsgDetach">
-      <GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true"/>
-    </ItemCatalog>
-  </Item>
+		<ItemCatalog blueprintitem="blueprint"
+			DisallowPlacingOverAnyCatalogItemByDefault="false"
+            DisallowAttachingOverTags=""
+            RemoveIfNotInPlayerInventoryOrOutpostLevel="false"
+            RemoveIfLevelChanged="false"
+            DrawHUDWhenEquipped="false"
+            msg="ItemMsgDetach">
+			<GUIFrame relativesize="0.3,0.7" anchor="TopRight" style="GUIFrame" hidedragicons="true"/>
+		</ItemCatalog>
+	</Item>
 </Items>
