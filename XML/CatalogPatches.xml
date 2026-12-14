@@ -85,6 +85,15 @@
 			</CatalogItem>
 		</Add>
 	</smallpump>
+
+	<!-- Medium Windowed Steel Cabinet -->
+	<mediumwindowedsteelcabinet>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="storage" attachestofloor="true" cost="200" maxperoutpost="20">
+				<ResourceCost item="steel" amount="2"/>
+			</CatalogItem>
+		</Add>
+	</mediumwindowedsteelcabinet>
 	
 	<!-- Singularity Reactor Stabilizer -->
 	<singularityreactorstabilizer1>
