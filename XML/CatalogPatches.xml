@@ -66,7 +66,7 @@
 	<!-- Shuttle Navigation Terminal -->
 	<shuttlenavterminal>
 		<Add>
-			<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2">
+			<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2" attachestofloor="true">
 				<RequiredResearch identifier="militia"/>
 				<ResourceCost item="fpgacircuit" amount="1"/>
 				<ResourceCost item="iron" amount="2"/>
