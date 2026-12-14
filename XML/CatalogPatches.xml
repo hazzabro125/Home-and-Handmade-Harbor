@@ -132,10 +132,274 @@
 	<!-- Item Mover -->
 	<hazbour_fubar>
 		<Add>
-			<Tags>devicecatalog</Tags>
- 
-			<InheritCatalogCategories from="devicecatalog" />
+			<Tags>devicecatalog, decorationcatalog</Tags>
+
+			<InheritCatalogCategories from="devicecatalog, decorationcatalog" />
 		</Add>
 	</hazbour_fubar>
 
+	<!-- Sonar Monitor -->
+	<sonarmonitor>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2">
+				<RequiredResearch identifier="militia"/>
+				<ResourceCost item="fpgacircuit" amount="1"/>
+				<ResourceCost item="iron" amount="2"/>
+			</CatalogItem>
+		</Add>
+	</sonarmonitor>
+
+	<!-- Sonar Monitor Transducer -->
+	<sonarmonitor_transducer>
+		<Remove>
+			<CatalogItem catalog="devicecatalog" />
+		</Remove>
+	</sonarmonitor_transducer>
+
+	<!-- ==== DESCENDANTS ==== -->
+	<!-- Just search for these IDs <3 -->
+
+	<descendantnavigationterminal>
+		<!-- placeholder -->
+	</descendantnavigationterminal>
+
+	<descendantstatusmonitor>
+		<!-- placeholder -->
+	</descendantstatusmonitor>
+
+	<descendantshuttlenavigationterminal>
+		<!-- placeholder -->
+	</descendantshuttlenavigationterminal>
+
+	<descendantresearchstation>
+		<!-- placeholder-->
+	</descendantresearchstation>
+
+	<descendantsmallpump>
+		<!-- placeholder -->
+	</descendantsmallpump>
+
+	<descendantjunctionbox>
+		<!-- placeholder -->
+	</descendantjunctionbox>
+
+	<descendantsuppliescabinet>
+		<!-- placeholder -->
+	</descendantsuppliescabinet>
+
+	<descendantcabinet>
+		<!-- placeholder -->
+	</descendantcabinet>
+
+	<descendantextinguisherbracket>
+		<!-- placeholder -->
+	</descendantextinguisherbracket>
+
+	<!-- Medium Steel cabinet v1-->
+	<descendantbasicstorage>
+		<!-- placeholder -->
+	</descendantbasicstorage>
+
+	<!-- v2 -->
+	<descendantbasicstorage2>
+		<!-- placeholder -->
+	</descendantbasicstorage2>
+
+	<!-- double of above -->
+	<descendantbasicstoragebig>
+		<!-- placeholder -->
+	</descendantbasicstoragebig>
+
+	<descendanttoxcabinet>
+		<!-- placeholder -->
+	</descendanttoxcabinet>
+
+	<descendantmedcabinet>
+		<!-- placeholder -->
+	</descendantmedcabinet>
+
+	<descendantsecuresteelcabinet>
+		<!-- placeholder -->
+	</descendantsecuresteelcabinet>
+
+	<descendantcrateshelf>
+		<!-- placeholder -->
+	</descendantcrateshelf>
+
+	<descendantofficeshelf>
+		<!-- placeholder -->
+	</descendantofficeshelf>
+
+	<descendantunitloaddevice>
+		<!-- placeholder -->
+	</descendantunitloaddevice>
+
+	<descendantweaponholder>
+		<!-- placeholder -->
+	</descendantweaponholder>
+
+	<descendantdivingsuitlocker>
+		<!-- placeholder -->
+	</descendantdivingsuitlocker>
+
+	<descendantoxygentankshelf>
+		<!-- placeholder -->
+	</descendantoxygentankshelf>
+
+	<descendantcoilgunammoshelf>
+		<!-- placeholder -->
+	</descendantcoilgunammoshelf>
+
+	<descendantrailgunshellrack>
+		<!-- placeholder -->
+	</descendantrailgunshellrack>
+
+	<!-- ==== DESCENDANTS: DECORATIVE ==== -->
+	<descendantlight1>
+		<!-- placeholder -->
+	</descendantlight1>
+
+	<descendantlight2>
+		<!-- placeholder -->
+	</descendantlight2>
+
+	<descendantlight3>
+		<!-- placeholder -->
+	</descendantlight3>
+
+	<descendantlamp1>
+		<!-- placeholder -->
+	</descendantlamp1>
+
+	<descendantlamp2>
+		<!-- placeholder -->
+	</descendantlamp2>
+
+	<descendantlamp3>
+		<!-- placeholder -->
+	</descendantlamp3>
+
+	<descendantlamp4>
+		<!-- placeholder -->
+	</descendantlamp4>
+
+	<descendantlamp5>
+		<!-- placeholder -->
+	</descendantlamp5>
+
+	<descendantlamp6>
+		<!-- placeholder -->
+	</descendantlamp6>
+
+	<descendantlamp7>
+		<!-- placeholder -->
+	</descendantlamp7>
+
+	<descendantlamp8>
+		<!-- placeholder -->
+	</descendantlamp8>
+
+	<descendantlamp9>
+		<!-- placeholder -->
+	</descendantlamp9>
+
+	<descendantlamp10>
+		<!-- placeholder -->
+	</descendantlamp10>
+
+	<descendantlamp11>
+		<!-- placeholder -->
+	</descendantlamp11>
+
+	<descendantlamp12>
+		<!-- placeholder -->
+	</descendantlamp12>
+
+	<descendantsleepingpod1>
+		<!-- placeholder -->
+	</descendantsleepingpod1>
+
+	<descendantsleepingpod2>
+		<!-- placeholder -->
+	</descendantsleepingpod2>
+
+	<descendantbasicbunkbed>
+		<!-- placeholder -->
+	</descendantbasicbunkbed>
+
+	<descendantchair_interactable1>
+		<!-- placeholder -->
+	</descendantchair_interactable1>
+
+	<descendantchair_interactable2>
+		<!-- placeholder -->
+	</descendantchair_interactable2>
+
+	<descendantscurtain1>
+		<!-- placeholder -->
+	</descendantscurtain1>
+
+	<descendantshologram1>
+		<!-- placeholder -->
+	</descendantshologram1>
+
+	<descendantshologram2>
+		<!-- placeholder -->
+	</descendantshologram2>
+
+	<descendantshologram3>
+		<!-- placeholder -->
+	</descendantshologram3>
+
+	<descendantshologram4>
+		<!-- placeholder -->
+	</descendantshologram4>
+
+	<descendantshologram5>
+		<!-- placeholder -->
+	</descendantshologram5>
+
+	<descendantshologram6>
+		<!-- placeholder -->
+	</descendantshologram6>
+
+	<descendantshologram7>
+		<!-- placeholder -->
+	</descendantshologram7>
+
+	<descendantshologram8>
+		<!-- placeholder -->
+	</descendantshologram8>
+
+	<descendantshologram9>
+		<!-- placeholder -->
+	</descendantshologram9>
+
+	<descendanttouchscreen1>
+		<!-- placeholder -->
+	</descendanttouchscreen1>
+
+	<descendanttouchscreen2>
+		<!-- placeholder -->
+	</descendanttouchscreen2>
+
+	<descendanttouchscreen3>
+		<!-- placeholder -->
+	</descendanttouchscreen3>
+
+	<descendantdiningchair>
+		<!-- placeholder -->
+	</descendantdiningchair>
+
+	<descendanttrashcan>
+		<!-- placeholder -->
+	</descendanttrashcan>
+
+	<descendantvendingmachine>
+		<!-- placeholder -->
+	</descendantvendingmachine>
+
+	<descendantloosevent>
+		<!-- placeholder -->
+	</descendantloosevent>
 </HazbourPatches>

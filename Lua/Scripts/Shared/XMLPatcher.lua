@@ -67,6 +67,49 @@ function Hazbour.FindCatalogItems(itemPrefab, catalog)
 end
 
 
+-- Add a category to the target ItemCatalog, or merge it into one with the same identifier, merging only adds the CatalogItems the existing category doesn't have yet
+function Hazbour.MergeCategory(target, category)
+    local categoryIdentifier = category.GetAttributeString("identifier", "")
+    local existingCategory = nil
+
+    -- Look for a category with the same identifier
+    for Child in target.Element.Elements() do
+        if string.lower(Child.Name.LocalName) == "category" and Child.GetAttributeString("identifier", "") == categoryIdentifier then
+            existingCategory = Child
+            break
+        end
+    end
+
+    -- Don't have it yet, just copy the whole thing
+    if existingCategory == nil then
+        target.Element.Add(Hazbour.CopyElement(category))
+        return
+    end
+
+    -- What does the existing category already have?
+    local knownEntries = {}
+
+    for Entry in existingCategory.Elements() do
+        if string.lower(Entry.Name.LocalName) == "catalogitem" then
+            knownEntries[Entry.GetAttributeString("identifier", "")] = true
+        end
+    end
+
+    -- Get the items first then add after so we don't change the element while looping over it
+    local newEntries = {}
+
+    for Entry in category.Elements() do
+        if string.lower(Entry.Name.LocalName) == "catalogitem" and not knownEntries[Entry.GetAttributeString("identifier", "")] then
+            table.insert(newEntries, Entry)
+        end
+    end
+
+    for _, Entry in ipairs(newEntries) do
+        existingCategory.Add(Hazbour.CopyElement(Entry))
+    end
+end
+
+
 -- Make It Do Stuff
 -- Each element gets a function with Add, Remove or Patch paths; some don't need them all.
 -- The function name has to match the XML element name exactly (case sensitive!!)
@@ -122,6 +165,29 @@ function Hazbour.Handlers.CatalogItem(itemPrefab, element, action)
         for _, Entry in ipairs(existingEntries) do
             Entry.Remove()
         end
+        
+        local itemidentifier = tostring(itemPrefab.Identifier)
+        local ActualCatalogEntries = {}
+
+        if ItemPrefab.Prefabs.ContainsKey(catalog) then
+            local ActualCatalogComponent = itemPrefab.Prefabs[catalog].ConfigElement.GetChildElement("ItemCatalog")
+
+            if ActualCatalogComponent ~= nil then
+                for SubCategory in ActualCatalogComponent.Element.Elements() do
+                    if string.lower(SubCategory.Name.LocalName) == "category" then
+                        for Entry in SubCategory.Elements() do
+                            if string.lower(Entry.Name.LocalName) == "catalogitem" and Entry.GetAttributeString("identifier", "") == itemidentifier then
+                                table.insert(ActualCatalogEntries, Entry)
+                            end
+                        end
+                    end
+                end
+            end
+        end
+
+        for _, Entry in ipairs(ActualCatalogEntries) do
+            Entry.Remove()
+        end
 
     elseif action == "patch" then
         for _, Entry in ipairs(existingEntries) do
@@ -133,18 +199,12 @@ function Hazbour.Handlers.CatalogItem(itemPrefab, element, action)
 end
 
 -- === InheritCatalogCategories ===
--- Add: Copy every <Category> from another item's ItemCatalog into this item's ItemCatalog, so it can handle the same catalog items
+-- Add: Copy every <Category> from the ItemCatalog of each item in "from" (comma-separated) into this item's ItemCatalog. Categories with the same identifier are merged.
 function Hazbour.Handlers.InheritCatalogCategories(itemPrefab, element, action)
     if action ~= "add" then return end
 
-    -- The item we're copying from
-    local sourceIdentifier = element.GetAttributeString("from", "")
-    if not ItemPrefab.Prefabs.ContainsKey(sourceIdentifier) then return end
-
-    local source = ItemPrefab.Prefabs[sourceIdentifier].ConfigElement.GetChildElement("ItemCatalog")
     local target = itemPrefab.ConfigElement.GetChildElement("ItemCatalog")
-
-    if source == nil or target == nil then return end
+    if target == nil then return end
 
     -- Clear out any categories we already have so running this twice doesn't duplicate them
     local oldCategories = {}
@@ -159,10 +219,18 @@ function Hazbour.Handlers.InheritCatalogCategories(itemPrefab, element, action)
         Category.Remove()
     end
 
-    -- Copy the categories over
-    for Child in source.Element.Elements() do
-        if string.lower(Child.Name.LocalName) == "category" then
-            target.Element.Add(Hazbour.CopyElement(Child))
+    -- Copy / merge from every source
+    for SourceIdentifier in string.gmatch(element.GetAttributeString("from", ""), "[^,%s]+") do
+        if ItemPrefab.Prefabs.ContainsKey(SourceIdentifier) then
+            local source = ItemPrefab.Prefabs[SourceIdentifier].ConfigElement.GetChildElement("ItemCatalog")
+
+            if source ~= nil then
+                for Child in source.Element.Elements() do
+                    if string.lower(Child.Name.LocalName) == "category" then
+                        Hazbour.MergeCategory(target, Child)
+                    end
+                end
+            end
         end
     end
 end
