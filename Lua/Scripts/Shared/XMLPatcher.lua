@@ -171,7 +171,6 @@ function Hazbour.Handlers.CatalogItem(itemPrefab, element, action)
         local ActualCatalogEntries = {}
 
         if ItemPrefab.Prefabs.ContainsKey(catalog) then
-            local ActualCatalogComponent = itemPrefab.Prefabs[catalog].ConfigElement.GetChildElement("ItemCatalog")
             local ActualCatalogComponent = ItemPrefab.Prefabs[catalog].ConfigElement.GetChildElement("ItemCatalog")
 
             if ActualCatalogComponent ~= nil then
