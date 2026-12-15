@@ -1,5 +1,5 @@
 <Items>
-	<Item name="" identifier="hazbour_fubar" category="Equipment" Tags="smallitem,tool," cargocontaineridentifier="metalcrate" Scale="0.2" impactsoundtag="impact_metal_light" inventoryiconcolor="255,255,0,255">
+	<Item name="" identifier="hazbour_fubar" category="Equipment" Tags="smallitem,tool," cargocontaineridentifier="metalcrate" Scale="0.2" impactsoundtag="impact_metal_light">
 		<Preferredcontainer secondary="respawncontainer" amount="1" spawnprobability="1" notcampaign="true"/>
 		<PreferredContainer primary="engcab"/>
 		<PreferredContainer secondary="wreckstoragecab,abandonedstoragecab,piratestoragecab" amount="1" spawnprobability="0.1"/>
@@ -20,8 +20,8 @@
 			<RequiredSkill identifier="mechanical" level="30" />
 			<RequiredItem identifier="iron" amount="2" />
 		</Fabricate>
-		<InventoryIcon texture="Content/Items/InventoryIconAtlas.png" sourcerect="576,0,64,64" origin="0.5,0.5"/>
-		<Sprite texture="%ModDir%/Images/fubar.png" sourcerect="0,0,430,113" depth="0.55" origin="0.5,0.5"/>
+		<InventoryIcon texture="%ModDir%/Images/fubar.png" sourcerect="0,113,358,447" origin="0.5,0.5"/>
+		<Sprite texture="%ModDir%/Images/fubar.png" sourcerect="0,0,429,112" depth="0.55" origin="0.5,0.5"/>
 		<Body width="120" height="20" density="30"/>
 		<Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="45,10" handle1="-10,0" handle2="0,5" holdangle="60" aimangle="90" msg="ItemMsgPickUpSelect" Aimable="false"/>
 
