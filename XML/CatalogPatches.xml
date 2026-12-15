@@ -149,7 +149,7 @@
 		</Add>
 	</sonarmonitor>
 
-	<!-- Sonar Monitor Transducer -->
+	<!-- Sonar Monitor (Transducer variant) -->
 	<sonarmonitor_transducer>
 		<Remove>
 			<CatalogItem catalog="devicecatalog" />
