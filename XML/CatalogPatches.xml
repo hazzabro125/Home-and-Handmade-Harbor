@@ -146,6 +146,18 @@
 			<CatalogItem catalog="devicecatalog" />
 		</Remove>
 	</sonarmonitor_transducer>
+	
+	<!-- Crate Shelf -->
+	<crateshelf>
+		<Remove>
+			<CatalogItem catalog="devicecatalog"/>
+		</Remove>
+		<Add>
+			<CatalogItem catalog="devicecatalog" category="storage" cost="100" attachestofloor="true" maxperoutpost="20">
+				<ResourceCost item="steel" amount="3"/>
+			</CatalogItem>
+		</Add>
+	</crateshelf>
 
 	<!-- ==== DESCENDANTS ==== -->
 	<!-- Just search for these IDs <3 -->
