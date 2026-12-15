@@ -44,6 +44,7 @@
 	<devicehardpoint>
 		<Add>
 			<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="1000" maxperoutpost="10" attachestofloor="true">
+				<RequiredResearch identifier="materialprocessing"/>
 				<ResourceCost item="steel" amount="2"/>
 				<ResourceCost item="rubber" amount="1"/>
 			</CatalogItem>
@@ -99,7 +100,7 @@
 	<singularityreactorstabilizer1>
 		<Add>
 			<CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxPerSubmarine="2" maxPerOutpost="2" attachestofloor="true">
-				<RequiredResearch identifier="powergrid"/>
+				<RequiredResearch identifier="descendantturrets"/>
 				<ResourceCost item="iron" amount="2"/>
 				<ResourceCost item="electricalwire" amount="1"/>
 			</CatalogItem>
