@@ -1,9 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<contentpackage name="Home &amp; Handmade Harbor" modversion="1.0.0" corepackage="False" gameversion="1.12.7.0">
-    <Dependency identifier="thebigdlc" isoptional="false" order="below" steamappids="3714450" />
-    
-    <UpgradeModules file="%ModDir%/XML/ExtraUpgrade.xml" />
-
-    <Item file="%ModDir%/XML/Items.xml" />
-    <Text file="%ModDir%/Localization/English.xml" />
+<contentpackage name="Home &amp; Handmade Harbor" modversion="1.0.0" corepackage="False" steamworkshopid="3856618255" gameversion="1.15.38.1" AccentColor="{R:255 G:255 B:255 A:255}">
+  <Dependency identifier="thebigdlc" names="" ids="" SteamAppIds="3714450" isoptional="False" order="Below" />
+  <UpgradeModules file="%ModDir%/XML/ExtraUpgrade.xml" />
+  <Item file="%ModDir%/XML/Items.xml" />
+  <Text file="%ModDir%/Localization/English.xml" />
 </contentpackage>

@@ -35,7 +35,7 @@ local rotationTarget = nil
 local updatingInput = false
 
 -- How far away we can be before the box closes
-local rotateRange = 100
+local rotateRange = 185
 
 rotationInput.OnValueChanged = function()
     -- Don't send anything when we're only refreshing the box ourselves
