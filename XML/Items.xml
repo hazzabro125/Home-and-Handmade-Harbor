@@ -20,7 +20,7 @@
 			<RequiredSkill identifier="mechanical" level="30" />
 			<RequiredItem identifier="iron" amount="2" />
 		</Fabricate>
-		<InventoryIcon texture="%ModDir%/Images/fubar.png" sourcerect="0,113,358,447" origin="0.5,0.5"/>
+		<InventoryIcon texture="%ModDir%/Images/fubar.png" sourcerect="0,113,358,334" origin="0.5,0.5"/>
 		<Sprite texture="%ModDir%/Images/fubar.png" sourcerect="0,0,429,112" depth="0.55" origin="0.5,0.5"/>
 		<Body width="120" height="20" density="30"/>
 		<Holdable slots="Any,RightHand+LeftHand" controlpose="true" aimpos="45,10" handle1="-10,0" handle2="0,5" holdangle="60" aimangle="90" msg="ItemMsgPickUpSelect" Aimable="false"/>

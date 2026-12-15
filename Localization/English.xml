@@ -1,8 +1,8 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <infotexts language="English" nowhitespace="false" translatedname="English">
 
-  <!-- Item Mover -->
+  <!-- FUBAR (item mover) -->
   <entityname.hazbour_fubar>F.U.B.A.R.</entityname.hazbour_fubar>
-  <entitydescription.hazbour_fubar>Functional Utility Bar for Assembly &amp; Relocation. Used to move installations in your submarine.</entitydescription.hazbour_fubar>
+  <entitydescription.hazbour_fubar>Functional Utility Bar for Assembly &amp; Relocation.\nUsed to move installations in your submarine.</entitydescription.hazbour_fubar>
 
 </infotexts>
