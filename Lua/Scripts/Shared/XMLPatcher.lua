@@ -4,7 +4,8 @@ Hazbour.HookedItems = Hazbour.HookedItems or {}
 -- XML files to load, relative to the mod folder
 Hazbour.PatchFiles = { 
     "/XML/Swappable.xml",
-    "/XML/CatalogPatches.xml"
+    "/XML/CatalogPatches.xml",
+    "/XML/Fubar.xml"
  }
 
 -- Register the types / unlock the private stuff we need, once before we start patching
@@ -171,6 +172,7 @@ function Hazbour.Handlers.CatalogItem(itemPrefab, element, action)
 
         if ItemPrefab.Prefabs.ContainsKey(catalog) then
             local ActualCatalogComponent = itemPrefab.Prefabs[catalog].ConfigElement.GetChildElement("ItemCatalog")
+            local ActualCatalogComponent = ItemPrefab.Prefabs[catalog].ConfigElement.GetChildElement("ItemCatalog")
 
             if ActualCatalogComponent ~= nil then
                 for SubCategory in ActualCatalogComponent.Element.Elements() do
@@ -326,6 +328,10 @@ function Hazbour.ApplyPatchFile(relativePath)
 end
 
 function Hazbour.ApplyAllPatches()
+    -- prevent double dip
+    if Hazbour.Patched then return end
+    Hazbour.Patched = true
+
     Hazbour.PrepareTypes()
 
     for _, Path in ipairs(Hazbour.PatchFiles) do

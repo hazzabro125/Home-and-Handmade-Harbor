@@ -129,15 +129,6 @@
 		</Patch>
 	</devicecatalog>
 
-	<!-- Item Mover -->
-	<hazbour_fubar>
-		<Add>
-			<Tags>devicecatalog, decorationcatalog</Tags>
-
-			<InheritCatalogCategories from="devicecatalog, decorationcatalog" />
-		</Add>
-	</hazbour_fubar>
-
 	<!-- Sonar Monitor -->
 	<sonarmonitor>
 		<Add>
