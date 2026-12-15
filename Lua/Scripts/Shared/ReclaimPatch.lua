@@ -1,9 +1,17 @@
+
+-- Item IDs for the ones that cant be replaced so you dont softlock yourself
+Hazbour.NeverDetachable = {
+    ["unitloaddevice"] = true,
+}
+
+
 Hook.Add("item.use", "Hazbour.MarkDetachable", function(UsedItem, User)
     if not UsedItem or not User then return end
  
     local Target = User.FocusedItem
  
     if not Target then return end
+    if Hazbour.NeverDetachable[tostring(Target.Prefab.Identifier)] then return end
     if Target.HasTag("detachable") then return end
     if Target.CurrentHull == nil then return end
     if not Target.Submarine then return end
@@ -69,6 +77,7 @@ Hook.Add("roundStart", "Hazbour.MarkDetachableOnRoundStart", function()
             and Placed.Submarine.TeamID == CharacterTeamType.Team1
             and Placed.CurrentHull ~= nil
             and not Placed.HasTag("detachable")
+            and not Hazbour.NeverDetachable[tostring(Placed.Prefab.Identifier)]
             and inCatalog[tostring(Placed.Prefab.Identifier)] then
 
             Placed.AddTag(Identifier("detachable"))
