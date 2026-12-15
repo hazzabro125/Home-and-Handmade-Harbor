@@ -120,6 +120,7 @@
 	</linktool>
 
 	<!-- Device Catalog -->
+	<!-- REMOVE WHEN DONE BUGFIXING -->
 	<devicecatalog>
 		<Patch>
 			<ItemCatalog DisallowPlacingOverAnyCatalogItemByDefault="false"
