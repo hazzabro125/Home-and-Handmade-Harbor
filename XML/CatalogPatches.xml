@@ -1,165 +1,136 @@
+
 <HazbourPatches>
 	<!--
-  Examples of the elements the lua can handle rn, it's all case-sensitive
-  Blocks run in the order Remove, Add, Patch for each item
+	Examples of the elements the Lua can handle rn
 
-  <someitem>
+	<Patch target="Item[@identifier='someitem']">
 
-    <Remove>
-      <Tags>smallitem, tool</Tags>
+		<RemoveTags value="smallitem, tool" />
+		<Remove target="CatalogItem[@catalog='devicecatalog']" />
+		<Remove target="SwappableItem" />
+		<Remove target="SuitableTreatment[@identifier='dislocation']" />
+		<OnCreate remove="true" />
 
-      <CatalogItem catalog="devicecatalog" />
+		<AddTags value="smallitem, tool" />
 
-      <SwappableItem />
+		<Add key="catalog">
+			<CatalogItem catalog="devicecatalog" category="storage" cost="100" maxperoutpost="5">
+				<ResourceCost item="iron" amount="1" />
+			</CatalogItem>
+		</Add>
 
-      <TreatmentSuitability identifier="dislocation" />
+		<Add>
+			<SwappableItem price="1000" replacementonuninstall="devicehardpoint" origin="100,100" swapidentifier="swapdevice">
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
+			</SwappableItem>
+		</Add>
 
-      <OnCreate />
-    </Remove>
+		<OnCreate AllowSwap="true" AllowDetach="true" />
 
-    <Add>
-      <Tags>smallitem, tool</Tags>
+		<SetAttribute target="CatalogItem[@catalog='devicecatalog']" name="cost" value="500" />
+		<SetAttribute target="ItemCatalog" name="RemoveIfLevelChanged" value="false" />
 
-      <CatalogItem catalog="devicecatalog" category="storage" cost="100" maxperoutpost="5">
-        <ResourceCost item="iron" amount="1" />
-      </CatalogItem>
-
-      <SwappableItem price="1000" replacementonuninstall="devicehardpoint" origin="100,100" swapidentifier="swapdevice">
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
-      </SwappableItem>
-
-      <OnCreate AllowSwap="true" AllowDetach="true" />
-    </Add>
-
-    <Patch>
-      <CatalogItem catalog="devicecatalog" cost="500" />
-
-      <ItemCatalog RemoveIfLevelChanged="false" />
-    </Patch>
-
-  </someitem>
--->
+	</Patch>
+	-->
 
 	<!-- Device Foundation -->
-	<devicehardpoint>
-		<Add>
+	<Patch target="Item[@identifier='devicehardpoint']">
+		<Add key="catalog">
 			<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="1000" maxperoutpost="10" attachestofloor="true">
-				<RequiredResearch identifier="materialprocessing"/>
-				<ResourceCost item="steel" amount="2"/>
-				<ResourceCost item="rubber" amount="1"/>
+				<RequiredResearch identifier="materialprocessing" />
+				<ResourceCost item="steel" amount="2" />
+				<ResourceCost item="rubber" amount="1" />
 			</CatalogItem>
-
-			<OnCreate AllowSwap="true" AllowDetach="true"/>
 		</Add>
-	</devicehardpoint>
+
+		<OnCreate AllowSwap="true" AllowDetach="true" />
+	</Patch>
 
 	<!-- Power Distributor -->
-	<powerdistributor>
-		<Add>
-			<CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxpermodule="20">
-				<RequiredResearch identifier="powergrid"/>
-				<ResourceCost item="iron" amount="2"/>
-				<ResourceCost item="electricalwire" amount="1"/>
-			</CatalogItem>
-		</Add>
-	</powerdistributor>
+	<Add target="Item[@identifier='powerdistributor']" key="catalog">
+		<CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxpermodule="20">
+			<RequiredResearch identifier="powergrid" />
+			<ResourceCost item="iron" amount="2" />
+			<ResourceCost item="electricalwire" amount="1" />
+		</CatalogItem>
+	</Add>
 
 	<!-- Shuttle Navigation Terminal -->
-	<shuttlenavterminal>
-		<Add>
-			<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2" attachestofloor="true">
-				<RequiredResearch identifier="militia"/>
-				<ResourceCost item="fpgacircuit" amount="1"/>
-				<ResourceCost item="iron" amount="2"/>
-			</CatalogItem>
-		</Add>
-	</shuttlenavterminal>
-
+	<Add target="Item[@identifier='shuttlenavterminal']" key="catalog">
+		<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2" attachestofloor="true">
+			<RequiredResearch identifier="militia" />
+			<ResourceCost item="fpgacircuit" amount="1" />
+			<ResourceCost item="iron" amount="2" />
+		</CatalogItem>
+	</Add>
 
 	<!-- Small Pump -->
-	<smallpump>
-		<Add>
-			<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="500" maxperhull="2">
-				<RequiredResearch identifier="powergrid"/>
-				<ResourceCost item="iron" amount="2"/>
-				<ResourceCost item="fpgacircuit" amount="1"/>
-			</CatalogItem>
-		</Add>
-	</smallpump>
+	<Add target="Item[@identifier='smallpump']" key="catalog">
+		<CatalogItem catalog="devicecatalog" category="devicesmaintenance" cost="500" maxperhull="2">
+			<RequiredResearch identifier="powergrid" />
+			<ResourceCost item="iron" amount="2" />
+			<ResourceCost item="fpgacircuit" amount="1" />
+		</CatalogItem>
+	</Add>
 
 	<!-- Medium Windowed Steel Cabinet -->
-	<mediumwindowedsteelcabinet>
-		<Add>
-			<CatalogItem catalog="devicecatalog" category="storage" attachestofloor="true" cost="200" maxperoutpost="20">
-				<ResourceCost item="steel" amount="2"/>
-			</CatalogItem>
-		</Add>
-	</mediumwindowedsteelcabinet>
-	
+	<Add target="Item[@identifier='mediumwindowedsteelcabinet']" key="catalog">
+		<CatalogItem catalog="devicecatalog" category="storage" attachestofloor="true" cost="200" maxperoutpost="20">
+			<ResourceCost item="steel" amount="2" />
+		</CatalogItem>
+	</Add>
+
 	<!-- Singularity Reactor Stabilizer -->
-	<singularityreactorstabilizer1>
-		<Add>
+	<Patch target="Item[@identifier='singularityreactorstabilizer1']">
+		<Add key="catalog">
 			<CatalogItem catalog="devicecatalog" category="electricity" cost="300" maxPerSubmarine="2" maxPerOutpost="2" attachestofloor="true">
-				<RequiredResearch identifier="descendantturrets"/>
-				<ResourceCost item="iron" amount="2"/>
-				<ResourceCost item="electricalwire" amount="1"/>
+				<RequiredResearch identifier="descendantturrets" />
+				<ResourceCost item="iron" amount="2" />
+				<ResourceCost item="electricalwire" amount="1" />
 			</CatalogItem>
 		</Add>
 
-		<Patch>
-			<!-- makes the stabilizer rewireable -->
-			<ConnectionPanel locked="false" />
-		</Patch>
-	</singularityreactorstabilizer1>
-	
-	<linktool>
-		<Patch>
-			<LinkToolComponent>
-				<ValidLink First="singularityreactor" Second="singularityreactorstabilizer1" DisplaySideBySide="false" MaxLinks="2" />
-			</LinkToolComponent>
-		</Patch>
-	</linktool>
+		<!-- makes the stabilizer rewireable -->
+		<SetAttribute target="ConnectionPanel" name="locked" value="false" />
+	</Patch>
+
+	<!-- Link Tool -->
+	<Add target="Item[@identifier='linktool']/LinkToolComponent">
+		<ValidLink First="singularityreactor" Second="singularityreactorstabilizer1" DisplaySideBySide="false" MaxLinks="2" />
+	</Add>
 
 	<!-- Device Catalog -->
 	<!-- REMOVE WHEN DONE BUGFIXING -->
-	<devicecatalog>
-		<Patch>
-			<ItemCatalog DisallowPlacingOverAnyCatalogItemByDefault="false"
-						 RemoveIfNotInPlayerInventoryOrOutpostLevel="false"
-						 RemoveIfLevelChanged="false"
-						 DisallowAttachingOverTags=""/>
-		</Patch>
-	</devicecatalog>
+	<Patch target="Item[@identifier='devicecatalog']/ItemCatalog">
+		<SetAttribute name="DisallowPlacingOverAnyCatalogItemByDefault" value="false" />
+		<SetAttribute name="RemoveIfNotInPlayerInventoryOrOutpostLevel" value="false" />
+		<SetAttribute name="RemoveIfLevelChanged" value="false" />
+		<SetAttribute name="DisallowAttachingOverTags" value="" />
+	</Patch>
 
 	<!-- Sonar Monitor -->
-	<sonarmonitor>
-		<Add>
-			<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2">
-				<RequiredResearch identifier="militia"/>
-				<ResourceCost item="fpgacircuit" amount="1"/>
-				<ResourceCost item="iron" amount="2"/>
-			</CatalogItem>
-		</Add>
-	</sonarmonitor>
+	<Add target="Item[@identifier='sonarmonitor']" key="catalog">
+		<CatalogItem catalog="devicecatalog" category="security" cost="500" maxperoutpost="2">
+			<RequiredResearch identifier="militia" />
+			<ResourceCost item="fpgacircuit" amount="1" />
+			<ResourceCost item="iron" amount="2" />
+		</CatalogItem>
+	</Add>
 
 	<!-- Sonar Monitor (Transducer variant) -->
-	<sonarmonitor_transducer>
-		<Remove>
-			<CatalogItem catalog="devicecatalog" />
-		</Remove>
-	</sonarmonitor_transducer>
-	
+	<Remove target="Item[@identifier='sonarmonitor_transducer']/CatalogItem[@catalog='devicecatalog']" />
+	<Remove target="Item[@identifier='devicecatalog']/ItemCatalog/Category/CatalogItem[@identifier='sonarmonitor_transducer']" />
+
 	<!-- Crate Shelf -->
-	<crateshelf>
-		<Remove>
-			<CatalogItem catalog="devicecatalog"/>
-		</Remove>
-		<Add>
+	<Patch target="Item[@identifier='crateshelf']">
+		<Remove target="CatalogItem[@catalog='devicecatalog']" />
+		<Add key="catalog">
 			<CatalogItem catalog="devicecatalog" category="storage" cost="100" attachestofloor="true" maxperoutpost="20">
-				<ResourceCost item="steel" amount="3"/>
+				<ResourceCost item="steel" amount="3" />
 			</CatalogItem>
 		</Add>
-	</crateshelf>
+	</Patch>
+	<Remove target="Item[@identifier='devicecatalog']/ItemCatalog/Category/CatalogItem[@identifier='crateshelf']" />
 
 	<!-- ==== DESCENDANTS ==== -->
 	<!-- Just search for these IDs <3 -->

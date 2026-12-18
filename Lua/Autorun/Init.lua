@@ -17,5 +17,8 @@ end
 
 -- Wait a bit so other functions can add their own paths
 Timer.Wait(function()
-    Hazbour.ApplyAllPatches()
+    Hazbour.AddXMLOverrides(Hazbour.Path, "/XML/Swappable.xml")
+    Hazbour.AddXMLOverrides(Hazbour.Path, "/XML/CatalogPatches.xml")
+    Hazbour.AddXMLOverrides(Hazbour.Path, "/XML/Fubar.xml")
+    Hazbour.ApplyOverrides()
 end, 1)

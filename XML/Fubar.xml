@@ -1,11 +1,8 @@
 
 <HazbourPatches>
-    <!-- Item Mover -->
-    <hazbour_fubar>
-        <Add>
-            <Tags>devicecatalog, decorationcatalog</Tags>
-
-            <InheritCatalogCategories from="devicecatalog, decorationcatalog" />
-        </Add>
-    </hazbour_fubar>
+	<!-- Item Mover -->
+	<Patch target="Item[@identifier='hazbour_fubar']">
+		<AddTags value="devicecatalog, decorationcatalog" />
+		<InheritCatalogCategories from="devicecatalog, decorationcatalog" />
+	</Patch>
 </HazbourPatches>

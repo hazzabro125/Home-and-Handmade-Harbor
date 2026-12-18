@@ -1,365 +1,305 @@
-
+Hazbour.OverrideXMLPaths = {}
+Hazbour.AppliedXMLPaths = {}
 Hazbour.HookedItems = Hazbour.HookedItems or {}
 
--- XML files to load, relative to the mod folder
-Hazbour.PatchFiles = { 
-    "/XML/Swappable.xml",
-    "/XML/CatalogPatches.xml",
-    "/XML/Fubar.xml"
- }
+-- Add a new path to an XML file containing overrides.
+function Hazbour.AddXMLOverrides(ModDir, RelPath)
+	if not ModDir or not RelPath then return end
 
--- Register the types / unlock the private stuff we need, once before we start patching
-function Hazbour.PrepareTypes()
-    -- Tags
-    LuaUserData.RegisterType("System.Collections.Immutable.ImmutableHashSet`1[[Barotrauma.Identifier,BarotraumaCore]]")
-    LuaUserData.MakeFieldAccessible(Descriptors["Barotrauma.ItemPrefab"], "tags")
+	local Path = (ModDir .. "/" .. RelPath:gsub("^[/\\]+", "")):gsub("\\", "/")
+	for _, Old in ipairs(Hazbour.OverrideXMLPaths) do
+		if Old == Path then return end
+	end
 
-    -- SwappableItem
-    LuaUserData.RegisterType("Barotrauma.SwappableItem")
-    LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.ItemPrefab"], "set_SwappableItem")
-    Hazbour.SwappableItemType = LuaUserData.CreateStatic("Barotrauma.SwappableItem")
+	table.insert(Hazbour.OverrideXMLPaths, Path)
 end
 
+-- Check if an element matches a selector like "Item[@identifier='a' or @identifier='b']".
+local function MatchesSelector(Element, Selector)
+	local Tag, Filter = Selector:match("^%s*([^%[%s]+)%s*%[(.-)%]%s*$")
+	Tag = Tag or Selector:match("^%s*(.-)%s*$")
+	if Tag ~= "*" and Element.Name.LocalName ~= Tag then return false end
+	if not Filter then return true end
 
--- Helpers!
+	for Group in (Filter .. " or "):gmatch("(.-)%s+or%s+") do
+		local AllMatch = true
 
--- Elements from the file already have a parent, so we always work with a copy
-function Hazbour.CopyElement(element)
-    return XElement.Parse(element.ToString())
+		for Check in (Group .. " and "):gmatch("(.-)%s+and%s+") do
+			local Attr, Op, Wanted = Check:match("^%s*@([%w_]+)%s*(!?=)%s*['\"](.-)['\"]%s*$")
+			local Value = Attr and (Element.GetAttributeString(Attr) or "") or nil
+			if not Attr or (Op == "=" and Value ~= Wanted) or (Op == "!=" and Value == Wanted) then
+				AllMatch = false
+				break
+			end
+		end
+
+		if AllMatch then return true end
+	end
+
+	return false
 end
 
--- Add or remove tags on the prefab
-function Hazbour.EditTags(itemPrefab, text, adding)
-    local tagSet = itemPrefab.tags
+-- Split target path into item selector + inner path, then return all matching (Prefab, Element) pairs.
+local function GetTargetElements(TargetPath)
+	local Found = {}
+	local Path = TargetPath:match("^%s*/?(.-)%s*$")
+	local Root, Inner = Path:match("^([^/]+)/?(.*)$")
+	if not Root or not Root:match("^Item") then return Found end
 
-    -- Grab tags to add / remove between commas
-    for Tag in string.gmatch(text, "[^,%s]+") do
-        if adding then
-            tagSet = tagSet.Add(Identifier(Tag))
-        else
-            tagSet = tagSet.Remove(Identifier(Tag))
-        end
-    end
+	for Prefab in ItemPrefab.Prefabs do
+		local Base = Prefab.ConfigElement and Prefab.ConfigElement.Element
 
-    itemPrefab.tags = tagSet
+		if Base and MatchesSelector(Base, Root) then
+			local Current = { Base }
 
-    -- Change the tags
-    local tagNames = {}
+			for Segment in Inner:gmatch("[^/]+") do
+				local Next = {}
 
-    for Tag in tagSet do
-        table.insert(tagNames, tostring(Tag))
-    end
+				for _, Parent in ipairs(Current) do
+					for Child in Parent.Elements() do
+						if MatchesSelector(Child, Segment) then table.insert(Next, Child) end
+					end
+				end
 
-    itemPrefab.ConfigElement.SetAttributeValue("tags", table.concat(tagNames, ","))
+				Current = Next
+			end
+
+			for _, Element in ipairs(Current) do
+				table.insert(Found, { Prefab = Prefab, Element = Element })
+			end
+		end
+	end
+
+	return Found
 end
 
--- All CatalogItem elements on the item that belong to the given catalog
-function Hazbour.FindCatalogItems(itemPrefab, catalog)
-    local found = {}
+-- Copy or merge <Category> entries from source items into this item's ItemCatalog.
+local function InheritCatalogCategories(Prefab, Sources)
+	local Catalog = Prefab.ConfigElement and Prefab.ConfigElement.GetChildElement("ItemCatalog")
+	if Catalog == nil or not Sources then return end
 
-    -- Go over all elements in the item (things like sprite, body, fabricator whatever) until we find CatalogItem
-    for Child in itemPrefab.ConfigElement.Element.Elements() do
-        if string.lower(Child.Name.LocalName) == "catalogitem" and Child.GetAttributeString("catalog") == catalog then
-            table.insert(found, Child)
-        end
-    end
+	-- Clear existing categories so running twice doesn't duplicate them.
+	local Old = {}
+	for Child in Catalog.Element.Elements() do
+		if string.lower(Child.Name.LocalName) == "category" then table.insert(Old, Child) end
+	end
 
-    return found
+	for _, Category in ipairs(Old) do Category.Remove() end
+
+	for SourceId in string.gmatch(Sources, "[^,%s]+") do
+		if ItemPrefab.Prefabs.ContainsKey(SourceId) then
+			local SourceCatalog = ItemPrefab.Prefabs[SourceId].ConfigElement.GetChildElement("ItemCatalog")
+			if SourceCatalog ~= nil then
+				for Category in SourceCatalog.Element.Elements() do
+					if string.lower(Category.Name.LocalName) == "category" then
+						local CatId = Category.GetAttributeString("identifier", "")
+						local Match = nil
+
+						for Other in Catalog.Element.Elements() do
+							if string.lower(Other.Name.LocalName) == "category" and Other.GetAttributeString("identifier", "") == CatId then
+								Match = Other
+								break
+							end
+						end
+
+						if Match == nil then
+							Catalog.Element.Add(XElement.Parse(Category.ToString()))
+						else
+							-- Only add CatalogItems that Match doesn't already have.
+							local Known = {}
+							for Entry in Match.Elements() do
+								if string.lower(Entry.Name.LocalName) == "catalogitem" then
+									Known[Entry.GetAttributeString("identifier", "")] = true
+								end
+							end
+							local ToAdd = {}
+							for Entry in Category.Elements() do
+								if string.lower(Entry.Name.LocalName) == "catalogitem" and not Known[Entry.GetAttributeString("identifier", "")] then
+									table.insert(ToAdd, Entry)
+								end
+							end
+							for _, Entry in ipairs(ToAdd) do Match.Add(XElement.Parse(Entry.ToString())) end
+						end
+					end
+				end
+			end
+		end
+	end
 end
 
+-- Add / Remove tags on an existing element.
+local function EditTags(Element, Text, Adding)
+	local Name = "tags"
+	local Current = ""
 
--- Add a category to the target ItemCatalog, or merge it into one with the same identifier, merging only adds the CatalogItems the existing category doesn't have yet
-function Hazbour.MergeCategory(target, category)
-    local categoryIdentifier = category.GetAttributeString("identifier", "")
-    local existingCategory = nil
+	for Attr in Element.Attributes() do
+		if string.lower(Attr.Name.LocalName) == "tags" then
+			Name = Attr.Name.LocalName
+			Current = Attr.Value
+			break
+		end
+	end
 
-    -- Look for a category with the same identifier
-    for Child in target.Element.Elements() do
-        if string.lower(Child.Name.LocalName) == "category" and Child.GetAttributeString("identifier", "") == categoryIdentifier then
-            existingCategory = Child
-            break
-        end
-    end
+	local Tags, Seen = {}, {}
+	for Tag in string.gmatch(Current, "[^,%s]+") do
+		local Lower = string.lower(Tag)
+		if not Seen[Lower] then
+			Seen[Lower] = true
+			table.insert(Tags, Tag)
+		end
+	end
 
-    -- Don't have it yet, just copy the whole thing
-    if existingCategory == nil then
-        target.Element.Add(Hazbour.CopyElement(category))
-        return
-    end
+	for Tag in string.gmatch(Text, "[^,%s]+") do
+		local Lower = string.lower(Tag)
 
-    -- What does the existing category already have?
-    local knownEntries = {}
+		if Adding and not Seen[Lower] then
+			Seen[Lower] = true
+			table.insert(Tags, Tag)
 
-    for Entry in existingCategory.Elements() do
-        if string.lower(Entry.Name.LocalName) == "catalogitem" then
-            knownEntries[Entry.GetAttributeString("identifier", "")] = true
-        end
-    end
+		elseif not Adding and Seen[Lower] then
+			Seen[Lower] = nil
+			for Index, Existing in ipairs(Tags) do
+				if string.lower(Existing) == Lower then
+					table.remove(Tags, Index)
+					break
+				end
+			end
+		end
+	end
 
-    -- Get the items first then add after so we don't change the element while looping over it
-    local newEntries = {}
-
-    for Entry in category.Elements() do
-        if string.lower(Entry.Name.LocalName) == "catalogitem" and not knownEntries[Entry.GetAttributeString("identifier", "")] then
-            table.insert(newEntries, Entry)
-        end
-    end
-
-    for _, Entry in ipairs(newEntries) do
-        existingCategory.Add(Hazbour.CopyElement(Entry))
-    end
+	Element.SetAttributeValue(Name, table.concat(Tags, ","))
 end
 
+local function ApplyOperation(Op, BaseTarget, Modified)
+	local OpName = Op.Name.LocalName
+	local OwnTarget = Op.GetAttributeString("target")
+	local Path = (BaseTarget and OwnTarget) and (BaseTarget .. "/" .. OwnTarget) or OwnTarget or BaseTarget
+	if not Path or Path == "" then return end
 
--- Make It Do Stuff
--- Each element gets a function with Add, Remove or Patch paths; some don't need them all.
--- The function name has to match the XML element name exactly (case sensitive!!)
+	if OpName == "Patch" then
+		for Child in Op.Elements() do ApplyOperation(Child, Path, Modified) end
+		return
+	end
 
-Hazbour.Handlers = {}
+	local Matches = GetTargetElements(Path)
+	if #Matches == 0 then return end
 
--- === OnCreate ===
--- This one isn't real. This just tells the item.create hook what to do if we wanna add attributes
--- Add: Set the on-create settings for this item
--- Remove: Clear them
-function Hazbour.Handlers.OnCreate(itemPrefab, element, action)
-    local itemIdentifier = tostring(itemPrefab.Identifier)
+	if OpName == "Add" then
+		local Key = Op.GetAttributeString("key")
+		for _, Match in ipairs(Matches) do
+			for NewChild in Op.Elements() do
+				local KeyVal = Key and NewChild.GetAttributeString(Key) or nil
+				local Xml = NewChild.ToString()
+				local Exists = false
+				for Old in Match.Element.Elements(NewChild.Name) do
+					if (KeyVal and Old.GetAttributeString(Key) == KeyVal) or (not KeyVal and Old.ToString() == Xml) then
+						Exists = true
+						break
+					end
+				end
+				if not Exists then
+					Match.Element.Add(XElement.Parse(Xml))
+					Modified[Match.Prefab] = true
+				end
+			end
+		end
 
-    if action == "add" then
-        Hazbour.HookedItems[itemIdentifier] = {
-            AllowSwap = element.GetAttributeBool("AllowSwap", false),
-            AllowDetach = element.GetAttributeBool("AllowDetach", false),
-        }
+	elseif OpName == "Replace" then
+		for _, Match in ipairs(Matches) do
+			if Match.Element.Parent ~= nil then
+				for NewChild in Op.Elements() do Match.Element.AddBeforeSelf(XElement.Parse(NewChild.ToString())) end
+				Match.Element.Remove()
+				Modified[Match.Prefab] = true
+			end
+		end
 
-    elseif action == "remove" then
-        Hazbour.HookedItems[itemIdentifier] = nil
-    end
+	elseif OpName == "Remove" then
+		for _, Match in ipairs(Matches) do
+			if Match.Element.Parent ~= nil then
+				Match.Element.Remove()
+				Modified[Match.Prefab] = true
+			end
+		end
+
+	elseif OpName == "SetAttribute" then
+		local Name, Value = Op.GetAttributeString("name"), Op.GetAttributeString("value")
+		if Name and Value then
+			for _, Match in ipairs(Matches) do
+				Match.Element.SetAttributeValue(Name, Value)
+				Modified[Match.Prefab] = true
+			end
+		end
+
+	elseif OpName == "AddTags" or OpName == "RemoveTags" then
+		local Text = Op.GetAttributeString("value") or Op.Value
+		if Text and Text ~= "" then
+			local Adding = (OpName == "AddTags")
+			for _, Match in ipairs(Matches) do
+				EditTags(Match.Element, Text, Adding)
+				Modified[Match.Prefab] = true
+			end
+		end
+
+	elseif OpName == "InheritCatalogCategories" then
+		local From = Op.GetAttributeString("from", "")
+		for _, Match in ipairs(Matches) do
+			InheritCatalogCategories(Match.Prefab, From)
+			Modified[Match.Prefab] = true
+		end
+
+	elseif OpName == "OnCreate" then
+		local Remove = Op.GetAttributeBool("remove", false)
+		for _, Match in ipairs(Matches) do
+			local Id = tostring(Match.Prefab.Identifier)
+			Hazbour.HookedItems[Id] = not Remove and {
+				AllowSwap = Op.GetAttributeBool("AllowSwap", false),
+				AllowDetach = Op.GetAttributeBool("AllowDetach", false),
+			} or nil
+		end
+	end
 end
 
--- === ItemCatalog ===
--- Used by the device / decoration catalog. We can add to this using CatalogItem (below) and removing it bricks the entire item so don't do that
--- Patch: Change attributes on the item's existing ItemCatalog component
-function Hazbour.Handlers.ItemCatalog(itemPrefab, element, action)
-    if action ~= "patch" then return end
+-- Load each XML file ONCE + apply edits + re-parse modified ItemPrefabs.
+function Hazbour.ApplyOverrides()
+	local Assembly = CLIENT and "Barotrauma" or "DedicatedServer"
+	LuaUserData.RegisterType("System.Collections.Immutable.ImmutableArray`1[[Barotrauma.SkillRequirementHint," .. Assembly .. "]]")
+	LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.ItemPrefab"], "ParseConfigElement")
+	LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.ItemPrefab"], "set_SkillRequirementHints")
+	LuaUserData.MakeMethodAccessible(Descriptors["Barotrauma.ItemPrefab"], "set_SwappableItem")
 
-    local target = itemPrefab.ConfigElement.GetChildElement("ItemCatalog")
-    if target == nil then return end
+	local Modified = {}
+	for _, Path in ipairs(Hazbour.OverrideXMLPaths) do
+		if not Hazbour.AppliedXMLPaths[Path] and File.Exists(Path) then
+			local Doc = XDocument.Parse(File.Read(Path))
+			if Doc.Root then
+				for Op in Doc.Root.Elements() do ApplyOperation(Op, nil, Modified) end
+				Hazbour.AppliedXMLPaths[Path] = true
+			end
+		end
+	end
 
-    for Attribute in element.Attributes() do
-        target.SetAttributeValue(Attribute.Name.LocalName, Attribute.Value)
-    end
+	for Prefab, _ in pairs(Modified) do
+		if Prefab.ConfigElement then
+			local Hints = Prefab.get_SkillRequirementHints()
+			if not Hints.IsDefaultOrEmpty then
+				Prefab.set_SkillRequirementHints(Hints.Empty)
+			end
+			Prefab.set_SwappableItem(nil)
+			Prefab.ParseConfigElement(Prefab.ParentPrefab)
+		end
+	end
 end
 
--- === CatalogItem ===
--- Add: Add a new CatalogItem, skipped if the item already has one for that catalog
--- Remove: Take a guess
--- Patch: Adjust an already existing CatalogItem
-function Hazbour.Handlers.CatalogItem(itemPrefab, element, action)
-    local catalog = element.GetAttributeString("catalog")
-    local existingEntries = Hazbour.FindCatalogItems(itemPrefab, catalog)
+Hook.Add("item.created", "PatchCreatedItems", function(Item)
+	if Item == nil or Item.Prefab == nil then return end
 
-    if action == "add" then
-        if #existingEntries == 0 then
-            itemPrefab.ConfigElement.Element.Add(Hazbour.CopyElement(element))
-        end
+	local Settings = Hazbour.HookedItems[tostring(Item.Prefab.Identifier)]
+	if Settings == nil then return end
 
-    elseif action == "remove" then
-        for _, Entry in ipairs(existingEntries) do
-            Entry.Remove()
-        end
-        
-        local itemidentifier = tostring(itemPrefab.Identifier)
-        local ActualCatalogEntries = {}
+	Timer.Wait(function()
+		if Item.Removed then return end
 
-        if ItemPrefab.Prefabs.ContainsKey(catalog) then
-            local ActualCatalogComponent = ItemPrefab.Prefabs[catalog].ConfigElement.GetChildElement("ItemCatalog")
-
-            if ActualCatalogComponent ~= nil then
-                for SubCategory in ActualCatalogComponent.Element.Elements() do
-                    if string.lower(SubCategory.Name.LocalName) == "category" then
-                        for Entry in SubCategory.Elements() do
-                            if string.lower(Entry.Name.LocalName) == "catalogitem" and Entry.GetAttributeString("identifier", "") == itemidentifier then
-                                table.insert(ActualCatalogEntries, Entry)
-                            end
-                        end
-                    end
-                end
-            end
-        end
-
-        for _, Entry in ipairs(ActualCatalogEntries) do
-            Entry.Remove()
-        end
-
-    elseif action == "patch" then
-        for _, Entry in ipairs(existingEntries) do
-            for Attribute in element.Attributes() do
-                Entry.SetAttributeValue(Attribute.Name.LocalName, Attribute.Value)
-            end
-        end
-    end
-end
-
--- === InheritCatalogCategories ===
--- Add: Copy every <Category> from the ItemCatalog of each item in "from" (comma-separated) into this item's ItemCatalog. Categories with the same identifier are merged.
-function Hazbour.Handlers.InheritCatalogCategories(itemPrefab, element, action)
-    if action ~= "add" then return end
-
-    local target = itemPrefab.ConfigElement.GetChildElement("ItemCatalog")
-    if target == nil then return end
-
-    -- Clear out any categories we already have so running this twice doesn't duplicate them
-    local oldCategories = {}
-
-    for Child in target.Element.Elements() do
-        if string.lower(Child.Name.LocalName) == "category" then
-            table.insert(oldCategories, Child)
-        end
-    end
-
-    for _, Category in ipairs(oldCategories) do
-        Category.Remove()
-    end
-
-    -- Copy / merge from every source
-    for SourceIdentifier in string.gmatch(element.GetAttributeString("from", ""), "[^,%s]+") do
-        if ItemPrefab.Prefabs.ContainsKey(SourceIdentifier) then
-            local source = ItemPrefab.Prefabs[SourceIdentifier].ConfigElement.GetChildElement("ItemCatalog")
-
-            if source ~= nil then
-                for Child in source.Element.Elements() do
-                    if string.lower(Child.Name.LocalName) == "category" then
-                        Hazbour.MergeCategory(target, Child)
-                    end
-                end
-            end
-        end
-    end
-end
-
--- === SwappableItem ===
--- Add: Make an item swappable for another via the submarine upgrading system, replaces an existing one
--- Remove: Once more take a guess
-function Hazbour.Handlers.SwappableItem(itemPrefab, element, action)
-    if action == "add" then
-        local contentElement = ContentXElement(itemPrefab.ContentPackage, Hazbour.CopyElement(element))
-        itemPrefab.set_SwappableItem(Hazbour.SwappableItemType.__new(contentElement))
-
-    elseif action == "remove" then
-        itemPrefab.set_SwappableItem(nil)
-    end
-end
-
--- === ConnectionPanel ===
--- Patch: Change attributes on the item's existing ConnectionPanel component (e.g. locked="true")
-function Hazbour.Handlers.ConnectionPanel(itemPrefab, element, action)
-    if action ~= "patch" then return end
-
-    local target = itemPrefab.ConfigElement.GetChildElement("ConnectionPanel")
-    if target == nil then return end
-
-    for Attribute in element.Attributes() do
-        target.SetAttributeValue(Attribute.Name.LocalName, Attribute.Value)
-    end
-end
-
--- === LinkToolComponent ===
--- Patch: Add ValidLink entries to the item's existing LinkToolComponent (existing ones are kept as they are)
-function Hazbour.Handlers.LinkToolComponent(itemPrefab, element, action)
-    if action ~= "patch" then return end
-
-    local target = itemPrefab.ConfigElement.GetChildElement("LinkToolComponent")
-    if target == nil then return end
-
-    for PatchLink in element.Elements() do
-        if string.lower(PatchLink.Name.LocalName) == "validlink" then
-            target.Element.Add(Hazbour.CopyElement(PatchLink))
-        end
-    end
-end
-
--- === Tags ===
--- Add: Add a new tag to the item
--- Remove: Remove a tag from the item
-function Hazbour.Handlers.Tags(itemPrefab, element, action)
-    if action == "add" then
-        Hazbour.EditTags(itemPrefab, element.Value, true)
-
-    elseif action == "remove" then
-        Hazbour.EditTags(itemPrefab, element.Value, false)
-    end
-end
-
-
--- Actually Really Make It Do Stuff For Real This Time
-
--- Blocks run in this order, so we can remove something and add a replacement in the same item
-Hazbour.BlockOrder = { "remove", "add", "patch" }
-
-function Hazbour.ApplyPatchFile(relativePath)
-    -- GET the file
-    local xdoc = XDocument.Parse(File.Read(Hazbour.Path .. relativePath))
-
-    -- Every child of the root is an item, named after its (case sensitive!!) identifier
-    for ItemElement in xdoc.Root.Elements() do
-        local itemIdentifier = ItemElement.Name.LocalName
-
-        if ItemPrefab.Prefabs.ContainsKey(itemIdentifier) then
-            local itemPrefab = ItemPrefab.Prefabs[itemIdentifier]
-
-            for _, BlockName in ipairs(Hazbour.BlockOrder) do
-
-                for Block in ItemElement.Elements() do
-
-                    if string.lower(Block.Name.LocalName) == BlockName then
-
-                        for Child in Block.Elements() do
-                            -- No handler for this element = gtfo
-                            local handler = Hazbour.Handlers[Child.Name.LocalName]
-
-                            -- If we do have a case for this, act on it
-                            if handler then handler(itemPrefab, Child, BlockName) end
-                        end
-                    end
-                end
-            end
-        end
-    end
-end
-
-function Hazbour.ApplyAllPatches()
-    -- prevent double dip
-    if Hazbour.Patched then return end
-    Hazbour.Patched = true
-
-    Hazbour.PrepareTypes()
-
-    for _, Path in ipairs(Hazbour.PatchFiles) do
-        Hazbour.ApplyPatchFile(Path)
-    end
-end
-
--- Filled in by the OnCreate element in the XML patch files, see the examples
--- AllowSwap: can the item be swapped out for something in the same category?
--- AllowDetach: can the item be detached with the item catalog thingy?
-Hook.Add("item.created", "PatchCreatedItems", function(item)
-    -- Skip if not our item
-    if item == nil or item.Prefab == nil then return end
-    -- Skip if no item specific settings
-    local settings = Hazbour.HookedItems[tostring(item.Prefab.Identifier)]
-    if settings == nil then return end
-
-    -- Wait a moment so we don't explode if game broke
-    Timer.Wait(function()
-        if item.Removed then return end
-
-        -- Swapping
-        if settings.AllowSwap then
-            item.AllowSwapping = true
-        end
-
-        -- Detaching
-        if settings.AllowDetach and not item.HasTag("detachable") then
-            item.AddTag(Identifier("detachable"))
-        end
-    end, 1)
+		if Settings.AllowSwap then Item.AllowSwapping = true end
+		if Settings.AllowDetach and not Item.HasTag("detachable") then Item.AddTag(Identifier("detachable")) end
+	end, 1)
 end)

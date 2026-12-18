@@ -1,84 +1,73 @@
+
 <HazbourPatches>
 	<!--
-  Examples of the elements the lua can handle rn, it's all case-sensitive
-  Blocks run in the order Remove, Add, Patch for each item
+	Examples of the elements the Lua can handle rn
 
-  <someitem>
+	<Patch target="Item[@identifier='someitem']">
 
-    <Remove>
-      <Tags>smallitem, tool</Tags>
+		<RemoveTags value="smallitem, tool" />
+		<Remove target="CatalogItem[@catalog='devicecatalog']" />
+		<Remove target="SwappableItem" />
+		<Remove target="SuitableTreatment[@identifier='dislocation']" />
+		<OnCreate remove="true" />
 
-      <CatalogItem catalog="devicecatalog" />
+		<AddTags value="smallitem, tool" />
 
-      <SwappableItem />
+		<Add key="catalog">
+			<CatalogItem catalog="devicecatalog" category="storage" cost="100" maxperoutpost="5">
+				<ResourceCost item="iron" amount="1" />
+			</CatalogItem>
+		</Add>
 
-      <TreatmentSuitability identifier="dislocation" />
-
-      <OnCreate />
-    </Remove>
-
-    <Add>
-      <Tags>smallitem, tool</Tags>
-
-      <CatalogItem catalog="devicecatalog" category="storage" cost="100" maxperoutpost="5">
-        <ResourceCost item="iron" amount="1" />
-      </CatalogItem>
-
-      <SwappableItem price="1000" replacementonuninstall="devicehardpoint" origin="100,100" swapidentifier="swapdevice">
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
-      </SwappableItem>
-
-      <OnCreate AllowSwap="true" AllowDetach="true" />
-    </Add>
-
-    <Patch>
-      <CatalogItem catalog="devicecatalog" cost="500" />
-
-      <ItemCatalog RemoveIfLevelChanged="false" />
-    </Patch>
-
-  </someitem>
--->
-
-	<!-- Research Terminal -->
-	<op_researchterminal>
 		<Add>
-			<Tags>largeswappabledevice</Tags>
-
-			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
-				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245"/>
+			<SwappableItem price="1000" replacementonuninstall="devicehardpoint" origin="100,100" swapidentifier="swapdevice">
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="0,0,100,100" />
 			</SwappableItem>
 		</Add>
-	</op_researchterminal>
 
-  <!-- Singularity Reactor -->
-  <singularityreactor>
-    <Add>
-      <Tags>swappablereactor</Tags>
+		<OnCreate AllowSwap="true" AllowDetach="true" />
 
-      <SwappableItem price="12000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor" requiredfactions="descendants,none">
-        <SchematicSprite texture="%ModDir:Home &amp; Handmade Harbor%/Images/SingularityReactor.png" sourcerect="0,1,528,337"/>
-      </SwappableItem>
-    </Add>
-  </singularityreactor>
+		<SetAttribute target="CatalogItem[@catalog='devicecatalog']" name="cost" value="500" />
+		<SetAttribute target="ItemCatalog" name="RemoveIfLevelChanged" value="false" />
 
-  <!-- Nuclear Reactor -->
-  <reactor1>
-    <Add>
-      <Tags>swappablereactor</Tags>
+	</Patch>
+	-->
 
-      <SwappableItem price="8000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor">
-        <ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />
-        <SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266"/>
-      </SwappableItem>
-    </Add>
-  </reactor1>
+	<!-- Research Terminal -->
+	<Patch target="Item[@identifier='op_researchterminal']">
+		<AddTags value="largeswappabledevice" />
 
-  <!-- Reactor Hardpoint -->
-  <reactorhardpoint>
-    <Add>
-      <Tags>swappablereactor</Tags>
-    </Add>
-  </reactorhardpoint>
+		<Add>
+			<SwappableItem price="4000" replacementonuninstall="devicehardpoint" origin="247,297" swapidentifier="swapdevice">
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="576,576,392,245" />
+			</SwappableItem>
+		</Add>
+	</Patch>
+
+	<!-- Singularity Reactor -->
+	<Patch target="Item[@identifier='singularityreactor']">
+		<AddTags value="swappablereactor" />
+
+		<Add>
+			<SwappableItem price="12000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor" requiredfactions="descendants,none">
+				<SchematicSprite texture="%ModDir:Home &amp; Handmade Harbor%/Images/SingularityReactor.png" sourcerect="0,1,528,337" />
+			</SwappableItem>
+		</Add>
+	</Patch>
+
+	<!-- Nuclear Reactor -->
+	<Patch target="Item[@identifier='reactor1']">
+		<AddTags value="swappablereactor" />
+
+		<Add>
+			<SwappableItem price="8000" replacementonuninstall="reactorhardpoint" origin="264,353" swapidentifier="swapreactor">
+				<ParameterOverride submarinetype="Outpost" targetcomponent="Reactor" MaxPowerOutput="8000" fuelconsumptionrate="0.15" />
+				<SchematicSprite texture="Content/Items/Reactor/device_schematics.png" sourcerect="610,267,402,266" />
+			</SwappableItem>
+		</Add>
+	</Patch>
+
+	<!-- Reactor Hardpoint -->
+	<AddTags target="Item[@identifier='reactorhardpoint']" value="swappablereactor" />
 
 </HazbourPatches>
